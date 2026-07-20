@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fradium — Web3 Security (Original)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=General+Sans:wght@400;500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       FRADIUM OLD DESIGN — branch feature/frontend
+       Flat buttons | Solid cards | No glassmorphism | Old colors
+       ============================================================ */
+
+    /* --- CSS Custom Properties (Old Design Tokens) --- */
+    :root {
+      /* Brand Colors — OLD */
+      --brand-green: #9BEB83;
+      --brand-purple: #A259FF;
+      --brand-black: #0C0D14;
+      --brand-white: #FFFFFF;
+
+      /* Support Colors */
+      --support-pink: #FF2C9C;
+      --support-blue: #2CDDFE;
+      --support-yellow: #FFD74B;
+      --support-cyan: #00F0FF;
+
+      /* Backgrounds — OLD */
+      --bg-page: #000510;
+      --bg-body: #0C0D14;
+      --bg-surface: #0C0D14;
+      --bg-card: #14181E;
+
+      /* Extension Colors — OLD (custom-* prefix) */
+      --custom-dark: #25262B;
+      --custom-darker: #1F2025;
+      --custom-hover: #2A2B30;
+      --custom-purple: #823EFD;
+      --custom-green: #99E39E;
+      --custom-green-alt: #99E4A0;
+      --custom-text-green: #9BE4A0;
+
+      /* Text */
+      --text-primary: #FFFFFF;
+      --text-secondary: #B0B6BE;
+      --text-muted: rgba(255,255,255,0.75);
+
+      /* Borders */
+      --border-subtle: rgba(255,255,255,0.10);
+      --border-hover: rgba(255,255,255,0.15);
+
+      /* Buttons — OLD (flat, no gradient) */
+      --btn-green: #9BEB83;
+      --btn-green-hover: #83D36F;
+      --btn-green-text: #0C0D14;
+      --btn-purple: #A259FF;
+      --btn-purple-hover: #8B40E8;
+      --btn-purple-text: #FFFFFF;
+
+      /* Typography */
+      --font-sans: 'General Sans', 'system-ui', 'sans-serif';
+      --font-inter: 'Inter', sans-serif;
+
+      /* Spacing (8pt grid) */
+      --space-xs: 4px;
+      --space-s: 8px;
+      --space-m: 16px;
+      --space-l: 32px;
+      --space-xl: 64px;
+
+      /* Border Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+      --radius-full: 9999px;
+
+      /* Shadows — OLD */
+      --shadow-card: 0 16px 48px rgba(0,0,0,0.40);
+    }
+
+    /* --- Reset & Base --- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* --- Custom Scrollbar (Old) --- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+    /* --- Typography --- */
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); }
+
+    .h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .h3 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      line-height: 1.2;
+      font-weight: 500;
+    }
+    .subtitle {
+      font-size: clamp(16px, 1.5vw, 20px);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .body-text {
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    .caption {
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+
+    /* --- Focus Visible (Old: 2px solid #99E39E) --- */
+    *:focus-visible {
+      outline: 2px solid #99E39E;
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       OLD COMPONENTS — Flat | Solid | No glassmorphism
+       ============================================================ */
+
+    /* --- Surface Card (SOLID dark — NO glassmorphism) --- */
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+    }
+    .surface-card:hover {
+      border-color: var(--border-hover);
+      /* NO translateY lift — old design doesn't have it */
+    }
+
+    /* --- Flat Buttons (OLD style — NO gradient, NO glow) --- */
+    .btn-flat-green {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-s);
+      padding: 18px 48px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--btn-green-text);
+      background: var(--btn-green);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      text-decoration: none;
+    }
+    .btn-flat-green:hover {
+      background: var(--btn-green-hover);
+      /* NO translateY lift */
+    }
+    .btn-flat-green:active {
+      background: var(--btn-green-hover);
+    }
+    .btn-flat-green:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-flat-purple {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-s);
+      padding: 18px 48px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--btn-purple-text);
+      background: var(--btn-purple);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      text-decoration: none;
+    }
+    .btn-flat-purple:hover {
+      background: var(--btn-purple-hover);
+    }
+    .btn-flat-purple:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-flat-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-s);
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-flat-ghost:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* --- Badges (OLD style) --- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-green {
+      background: rgba(155,235,131,0.15);
+      color: var(--brand-green);
+      border: 1px solid rgba(155,235,131,0.3);
+    }
+    .badge-purple {
+      background: rgba(162,89,255,0.15);
+      color: var(--brand-purple);
+      border: 1px solid rgba(162,89,255,0.3);
+    }
+
+    /* ============================================================
+       OLD ANIMATIONS — Only ripple, glow, sweep, fade-in-up
+       ============================================================ */
+    @keyframes ripple-scan {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    @keyframes glow-pulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(155,235,131,0.2); }
+      50% { box-shadow: 0 0 30px rgba(155,235,131,0.5); }
+    }
+    @keyframes sweep-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fade-in-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes route-fade-enter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animation utility classes */
+    .ripple-ring { animation: ripple-scan 2s ease-out infinite; }
+    .glow-effect { animation: glow-pulse 2s ease-in-out infinite; }
+    .scan-sweep { animation: sweep-rotate 3s linear infinite; }
+    .fade-in-up { animation: fade-in-up 0.5s ease-out forwards; }
+    .route-fade-enter { animation: route-fade-enter 0.3s ease-out forwards; }
+
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-600 { animation-delay: 0.6s; }
+    .delay-900 { animation-delay: 0.9s; }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-m);
+    }
+
+    /* --- Navigation (OLD style — flat, simple) --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 0;
+      background: var(--bg-body);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-m);
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .navbar-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--brand-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--btn-green-text);
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-l);
+      list-style: none;
+    }
+    .navbar-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .navbar-links a:hover {
+      color: var(--brand-green);
+    }
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+
+    /* Mobile menu */
+    .navbar-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #0C0D14;
+      padding: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      gap: 16px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* --- Hero Section (OLD style) --- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 0 80px;
+      overflow: hidden;
+    }
+    .hero-bg-glow {
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(155,235,131,0.06), transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 720px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: rgba(155,235,131,0.1);
+      border: 1px solid rgba(155,235,131,0.2);
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-green);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: var(--space-l);
+    }
+    .hero h1 {
+      margin-bottom: var(--space-m);
+    }
+    .hero h1 .highlight {
+      color: var(--brand-green);
+    }
+    .hero p {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-l);
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-m);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+    }
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--brand-green);
+    }
+    .hero-stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* --- Section common --- */
+    section {
+      padding: var(--space-xl) 0;
+      position: relative;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto var(--space-xl);
+    }
+    .section-header .badge {
+      margin-bottom: var(--space-m);
+    }
+    .section-header h2 {
+      margin-bottom: var(--space-m);
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* --- Features Grid (OLD — solid cards) --- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-m);
+    }
+    .feature-card {
+      padding: var(--space-l);
+      text-align: center;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-m);
+      font-size: 24px;
+    }
+    .feature-icon.green { background: rgba(155,235,131,0.12); }
+    .feature-icon.purple { background: rgba(162,89,255,0.12); }
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--space-s);
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* --- Scanning Animation (OLD — sudah ada di feature/frontend) --- */
+    .scanning-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl);
+    }
+    .scan-container {
+      position: relative;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scan-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(155,235,131,0.2);
+    }
+    .scan-ring:nth-child(1) { animation: ripple-scan 2.5s ease-out infinite; }
+    .scan-ring:nth-child(2) { animation: ripple-scan 2.5s ease-out 0.5s infinite; }
+    .scan-ring:nth-child(3) { animation: ripple-scan 2.5s ease-out 1s infinite; }
+    .scan-conic {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent, rgba(155,235,131,0.3), transparent, rgba(155,235,131,0.3), transparent);
+      animation: sweep-rotate 3s linear infinite;
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    }
+    .scan-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(155,235,131,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(155,235,131,0.2);
+    }
+    .scan-info {
+      text-align: center;
+      margin-top: var(--space-m);
+    }
+    .scan-info .scan-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* --- Analysis Cards (OLD style — solid, NO glassmorphism) --- */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-m);
+    }
+    .analysis-card {
+      padding: var(--space-l);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+    .analysis-card.safe {
+      border-left: 4px solid var(--brand-green);
+    }
+    .analysis-card.risky {
+      border-left: 4px solid var(--support-yellow);
+    }
+    .analysis-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-m);
+    }
+    .analysis-card-address {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .analysis-card-address .address {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-family: 'Inter', monospace;
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .status-dot.green { background: var(--brand-green); }
+    .status-dot.yellow { background: var(--support-yellow); }
+    .status-label {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-label.safe { color: var(--brand-green); }
+    .status-label.risky { color: var(--support-yellow); }
+    .analysis-card-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-m);
+    }
+    .analysis-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .analysis-detail-item .label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .analysis-detail-item .value {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    /* --- Stats Grid (OLD) --- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-m);
+    }
+    .stat-card {
+      padding: var(--space-l);
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+    .stat-card .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      color: var(--brand-green);
+    }
+    .stat-card .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* --- Token Cards (OLD style) --- */
+    .tokens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-m);
+    }
+    .token-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-m);
+      padding: var(--space-m);
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .token-card:hover {
+      border-color: var(--border-hover);
+      /* NO translateX or translateY lift */
+    }
+    .token-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .token-icon.btc { background: #F7931A; color: #fff; }
+    .token-icon.eth { background: #627EEA; color: #fff; }
+    .token-icon.sol { background: #9945FF; color: #fff; }
+    .token-icon.icp { background: #3B00B9; color: #fff; }
+    .token-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .token-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .token-symbol {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .token-balance {
+      text-align: right;
+    }
+    .token-balance .amount {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .token-balance .usd {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* --- CTA (OLD) --- */
+    .cta-section {
+      position: relative;
+    }
+    .cta-card {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+    }
+    .cta-card h2 {
+      margin-bottom: var(--space-m);
+    }
+    .cta-card p {
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto var(--space-l);
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-m);
+      flex-wrap: wrap;
+    }
+
+    /* --- Footer (OLD) --- */
+    .footer {
+      padding: var(--space-xl) 0 var(--space-l);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-l);
+      margin-bottom: var(--space-xl);
+    }
+    .footer-brand p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: var(--space-m);
+      max-width: 300px;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-m);
+      color: var(--text-primary);
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+    }
+    .footer-col ul li a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+    .footer-col ul li a:hover { color: var(--brand-green); }
+    .footer-bottom {
+      padding-top: var(--space-m);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .footer-social {
+      display: flex;
+      gap: var(--space-m);
+    }
+    .footer-social a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-social a:hover { color: var(--brand-green); }
+
+    /* ============================================================
+       EXTENSION SIMULATOR (OLD design — custom-* prefix, Inter font)
+       ============================================================ */
+    .extension-section {
+      padding: var(--space-xl) 0;
+    }
+    .extension-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-m);
+    }
+    .extension-phone {
+      width: 375px;
+      height: 600px;
+      background: var(--custom-dark);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-inter);
+      position: relative;
+    }
+    .ext-header {
+      height: 60px;
+      background: var(--custom-darker);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-m);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .ext-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ext-header-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background: var(--custom-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #0C0D14;
+    }
+    .ext-header-principal {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+    .ext-header-right {
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .ext-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-m);
+    }
+    .ext-content::-webkit-scrollbar { width: 3px; }
+    .ext-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+    /* Extension card */
+    .ext-card {
+      background: var(--custom-darker);
+      border-radius: var(--radius-md);
+      padding: var(--space-m);
+      margin-bottom: var(--space-s);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .ext-card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+    .ext-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Extension button (custom-button style) */
+    .ext-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px;
+      background: var(--custom-purple);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-inter);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .ext-btn:hover {
+      background: #6B2FD1;
+    }
+    .ext-btn:focus {
+      outline: 2px solid #99E39E;
+      outline-offset: 2px;
+    }
+    .ext-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Extension bottom nav */
+    .ext-bottom-nav {
+      height: 60px;
+      background: var(--custom-darker);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 0 var(--space-s);
+    }
+    .ext-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--text-secondary);
+      font-size: 10px;
+      cursor: pointer;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s ease;
+      border: none;
+      background: none;
+    }
+    .ext-nav-item.active {
+      color: var(--custom-text-green);
+      background: rgba(155,228,160,0.1);
+    }
+    .ext-nav-item:hover {
+      color: var(--text-primary);
+    }
+    .ext-nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       MODAL (OLD style)
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-m);
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-overlay.active .modal-content {
+      animation: fade-in-up 0.3s ease-out forwards;
+    }
+    .modal-content {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-l);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: var(--space-m);
+      right: var(--space-m);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: background 0.2s ease;
+    }
+    .modal-close:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--space-m);
+    }
+    .modal-body {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 968px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .navbar-links { display: none; }
+      .navbar-actions .btn-flat-ghost { display: none; }
+      .mobile-menu-btn { display: block; }
+
+      .analysis-grid { grid-template-columns: 1fr; }
+      .tokens-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+
+      .hero-stats { gap: var(--space-l); }
+      .hero-stat-number { font-size: 24px; }
+
+      .extension-phone {
+        width: 100%;
+        max-width: 375px;
+        height: 520px;
+      }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .btn-flat-green, .btn-flat-purple {
+        padding: 14px 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === Navigation (OLD — flat, simple) === -->
+  <nav class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">
+        <div class="navbar-logo-icon">F</div>
+        <span>Fradium</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#extension">Extension</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <button class="btn-flat-ghost" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        <button class="btn-flat-green" onclick="openModal('scan')">
+          <span>Analyze</span>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="24" height="24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- === Hero (OLD) === -->
+  <section class="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge fade-in-up">REINVENTED BLOCKCHAIN SECURITY</div>
+      <h1 class="h1 fade-in-up delay-300">
+        Protect Every<br/>
+        <span class="highlight">Transaction</span>
+      </h1>
+      <p class="subtitle fade-in-up delay-600">
+        AI-powered address analysis across Bitcoin, Ethereum, Solana, and ICP.
+        Real-time risk detection and community verification.
+      </p>
+      <div class="hero-actions fade-in-up delay-900">
+        <button class="btn-flat-green" onclick="openModal('scan')">
+          <span>Launch Wallet</span>
+        </button>
+        <button class="btn-flat-purple" onclick="openModal('learn')">
+          <span>Learn More</span>
+        </button>
+      </div>
+      <div class="hero-stats fade-in-up delay-900">
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="1500000">0</div>
+          <div class="hero-stat-label">Addresses Analyzed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="4">0</div>
+          <div class="hero-stat-label">Blockchains</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="99.8">0</div>
+          <div class="hero-stat-label">Accuracy Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Features (OLD — solid cards, no glassmorphism) === -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-green fade-in-up">Features</div>
+        <h2 class="h2 fade-in-up delay-300">Built to Secure Every Transaction</h2>
+        <p class="fade-in-up delay-600">Multi-chain analysis powered by machine learning models and community-driven verification across all major blockchains.</p>
+      </div>
+      <div class="features-grid">
+        <div class="surface-card feature-card fade-in-up delay-300">
+          <div class="feature-icon green">🛡️</div>
+          <h3>AI Address Analysis</h3>
+          <p>Real-time risk assessment using on-chain ML models trained on millions of transactions across all supported chains.</p>
+        </div>
+        <div class="surface-card feature-card fade-in-up delay-600">
+          <div class="feature-icon purple">🔗</div>
+          <h3>Multi-Chain Support</h3>
+          <p>Analyze addresses on Bitcoin, Ethereum, Solana, and ICP from a single unified interface with consistent reporting.</p>
+        </div>
+        <div class="surface-card feature-card fade-in-up delay-900">
+          <div class="feature-icon green">👥</div>
+          <h3>Community Reports</h3>
+          <p>Leverage collective intelligence with community-submitted reports and stake-weighted verification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Scanning Animation (OLD — ripple, glow, sweep) === -->
+  <section id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-purple fade-in-up">Live Demo</div>
+        <h2 class="h2 fade-in-up delay-300">Address Scanning</h2>
+        <p class="fade-in-up delay-600">Real-time address analysis with AI-powered scanning technology.</p>
+      </div>
+
+      <div class="surface-card scanning-section fade-in-up delay-300">
+        <div style="text-align:center;">
+          <div class="scan-container">
+            <div class="scan-ring"></div>
+            <div class="scan-ring"></div>
+            <div class="scan-ring"></div>
+            <div class="scan-conic"></div>
+            <div class="scan-icon glow-effect">🔍</div>
+          </div>
+          <div class="scan-info">
+            <div class="scan-text">Scanning address across multiple chains...</div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:12px;">
+              <span class="badge badge-green">BTC</span>
+              <span class="badge badge-purple">ETH</span>
+              <span class="badge badge-green">SOL</span>
+              <span class="badge badge-purple">ICP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analysis Results (OLD style — solid cards with left border accent) -->
+      <div class="analysis-grid" style="margin-top:var(--space-l);">
+        <div class="analysis-card safe fade-in-up delay-300">
+          <div class="analysis-card-header">
+            <div class="analysis-card-address">
+              <span class="status-dot green"></span>
+              <div>
+                <div class="address">0x1a2b...c3d4</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Ethereum</div>
+              </div>
+            </div>
+            <div>
+              <span class="status-label safe">✓ SAFE</span>
+            </div>
+          </div>
+          <div class="analysis-card-details">
+            <div class="analysis-detail-item">
+              <span class="label">Risk Score</span>
+              <span class="value" style="color:var(--brand-green);">2.1%</span>
+            </div>
+            <div class="analysis-detail-item">
+              <span class="label">Source</span>
+              <span class="value" style="font-size:14px;">AI + Community</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="analysis-card risky fade-in-up delay-600">
+          <div class="analysis-card-header">
+            <div class="analysis-card-address">
+              <span class="status-dot yellow"></span>
+              <div>
+                <div class="address">0x9z8y...x7w6</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Ethereum</div>
+              </div>
+            </div>
+            <div>
+              <span class="status-label risky">⚠️ CAUTION</span>
+            </div>
+          </div>
+          <div class="analysis-card-details">
+            <div class="analysis-detail-item">
+              <span class="label">Risk Score</span>
+              <span class="value" style="color:var(--support-yellow);">67.4%</span>
+            </div>
+            <div class="analysis-detail-item">
+              <span class="label">Source</span>
+              <span class="value" style="font-size:14px;">3 Reports</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Tokens (OLD) === -->
+  <section id="tokens">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-green fade-in-up">Portfolio</div>
+        <h2 class="h2 fade-in-up delay-300">Multi-Chain Assets</h2>
+        <p class="fade-in-up delay-600">Monitor your tokens across all supported blockchains.</p>
+      </div>
+      <div class="tokens-grid">
+        <div class="token-card fade-in-up delay-300">
+          <div class="token-icon btc">₿</div>
+          <div class="token-info">
+            <div class="token-name">Bitcoin</div>
+            <div class="token-symbol">BTC</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">0.425</div>
+            <div class="usd">$28,432.50</div>
+          </div>
+        </div>
+        <div class="token-card fade-in-up delay-600">
+          <div class="token-icon eth">♦</div>
+          <div class="token-info">
+            <div class="token-name">Ethereum</div>
+            <div class="token-symbol">ETH</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">3.82</div>
+            <div class="usd">$12,839.40</div>
+          </div>
+        </div>
+        <div class="token-card fade-in-up delay-300">
+          <div class="token-icon sol">◎</div>
+          <div class="token-info">
+            <div class="token-name">Solana</div>
+            <div class="token-symbol">SOL</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">45.0</div>
+            <div class="usd">$6,975.00</div>
+          </div>
+        </div>
+        <div class="token-card fade-in-up delay-600">
+          <div class="token-icon icp">☀</div>
+          <div class="token-info">
+            <div class="token-name">Internet Computer</div>
+            <div class="token-symbol">ICP</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">125.0</div>
+            <div class="usd">$11,562.50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Stats (OLD) === -->
+  <section>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card fade-in-up delay-300">
+          <div class="stat-number" data-count="1500000">0</div>
+          <div class="stat-label">Addresses Analyzed</div>
+        </div>
+        <div class="stat-card fade-in-up delay-600">
+          <div class="stat-number" data-count="4">0</div>
+          <div class="stat-label">Supported Chains</div>
+        </div>
+        <div class="stat-card fade-in-up delay-300">
+          <div class="stat-number" data-count="25000">0</div>
+          <div class="stat-label">Community Reports</div>
+        </div>
+        <div class="stat-card fade-in-up delay-600">
+          <div class="stat-number" data-count="500000">0</div>
+          <div class="stat-label">Users Protected</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Extension Simulator (OLD — custom-* prefix, Inter font) === -->
+  <section id="extension" class="extension-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-purple fade-in-up">Extension</div>
+        <h2 class="h2 fade-in-up delay-300">Browser Extension</h2>
+        <p class="fade-in-up delay-600">Lightweight 375×600 popup with Inter font and custom color tokens.</p>
+      </div>
+      <div class="extension-wrapper fade-in-up delay-300">
+        <div class="extension-phone">
+          <!-- Header -->
+          <div class="ext-header">
+            <div class="ext-header-left">
+              <div class="ext-header-logo">F</div>
+              <span class="ext-header-principal">fradium.app</span>
+            </div>
+            <div class="ext-header-right">Ethereum ▼</div>
+          </div>
+
+          <!-- Content -->
+          <div class="ext-content">
+            <div class="ext-card">
+              <div class="ext-card-title">🔍 Address Analysis</div>
+              <div class="ext-card-desc">Enter any blockchain address to check its security status using AI and community reports.</div>
+            </div>
+
+            <div style="background:var(--custom-darker);border-radius:var(--radius-md);padding:12px 16px;margin-bottom:var(--space-s);border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:10px;">
+              <span style="color:var(--text-secondary);font-size:14px;">🔗</span>
+              <input type="text" placeholder="0x... / bc1... / SOL..." style="background:transparent;border:none;outline:none;color:var(--text-primary);font-family:var(--font-inter);font-size:13px;width:100%;" />
+            </div>
+
+            <button class="ext-btn" onclick="alert('Analysis started! (Old Design Demo)')">
+              <span>Analyze Address</span>
+            </button>
+
+            <div class="ext-card" style="margin-top:var(--space-m);">
+              <div class="ext-card-title">📊 Recent Scans</div>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);">
+                  <span>0x1a2b...c3d4</span>
+                  <span style="color:var(--custom-text-green);">✓ Safe</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-secondary);">
+                  <span>0x9z8y...x7w6</span>
+                  <span style="color:var(--support-yellow);">⚠️ Caution</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Nav -->
+          <div class="ext-bottom-nav">
+            <button class="ext-nav-item">
+              <span class="ext-nav-icon">🏠</span>
+              Home
+            </button>
+            <button class="ext-nav-item active">
+              <span class="ext-nav-icon">🔍</span>
+              Analyze
+            </button>
+            <button class="ext-nav-item">
+              <span class="ext-nav-icon">📋</span>
+              History
+            </button>
+            <button class="ext-nav-item">
+              <span class="ext-nav-icon">👤</span>
+              Account
+            </button>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);font-family:var(--font-inter);">375 × 600 px · Inter font · custom-* color tokens</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === CTA (OLD) === -->
+  <section id="cta" class="cta-section">
+    <div class="container">
+      <div class="cta-card fade-in-up">
+        <h2 class="h2">Secure Your Crypto Journey</h2>
+        <p>Join thousands of users who trust Fradium to protect their multi-chain transactions.</p>
+        <div class="cta-actions">
+          <button class="btn-flat-green" onclick="openModal('scan')">
+            <span>Get Started Free</span>
+          </button>
+          <button class="btn-flat-purple" onclick="openModal('learn')">
+            <span>Learn More</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Footer (OLD) === -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="navbar-logo" style="display:inline-flex;">
+            <div class="navbar-logo-icon">F</div>
+            <span>Fradium</span>
+          </a>
+          <p>Web3 blockchain security platform protecting every transaction with AI-powered analysis and community verification.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Extension</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Chains</h4>
+          <ul>
+            <li><a href="#">Bitcoin</a></li>
+            <li><a href="#">Ethereum</a></li>
+            <li><a href="#">Solana</a></li>
+            <li><a href="#">ICP</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fradium. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter/X">𝕏</a>
+          <a href="#" aria-label="GitHub">⌨</a>
+          <a href="#" aria-label="Discord">💬</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- === Modal (OLD) === -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ============================================================
+      // COUNTER ANIMATION (OLD — same as modern, using IntersectionObserver)
+      // ============================================================
+      function animateCounter(el, target) {
+        const isDecimal = target % 1 !== 0;
+        const duration = 2000;
+        const start = performance.now();
+
+        function update(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = eased * target;
+
+          if (isDecimal) {
+            el.textContent = current.toFixed(1);
+          } else if (target >= 1000000) {
+            el.textContent = Math.floor(current).toLocaleString();
+          } else if (target >= 1000) {
+            el.textContent = Math.floor(current).toLocaleString();
+          } else {
+            el.textContent = Math.floor(current);
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            if (isDecimal) {
+              el.textContent = target.toFixed(1);
+            } else {
+              el.textContent = Math.floor(target).toLocaleString();
+            }
+          }
+        }
+        requestAnimationFrame(update);
+      }
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseFloat(el.getAttribute('data-count'));
+            if (target && !el.dataset.counted) {
+              el.dataset.counted = 'true';
+              animateCounter(el, target);
+            }
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('[data-count]').forEach(el => {
+        counterObserver.observe(el);
+      });
+
+      // ============================================================
+      // FADE-IN ON SCROLL (OLD — hanya fade-in-up)
+      // ============================================================
+      const fadeObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            el.style.opacity = '0';
+            el.style.animation = 'none';
+            void el.offsetHeight;
+            el.style.animation = '';
+            el.style.opacity = '';
+            fadeObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in-up').forEach(el => {
+        fadeObserver.observe(el);
+      });
+
+      // ============================================================
+      // MODAL (OLD — simple fade-in-up entry)
+      // ============================================================
+      const modalOverlay = document.getElementById('modal-overlay');
+      const modalBody = document.getElementById('modal-body');
+
+      window.openModal = function(type) {
+        let content = '';
+        if (type === 'scan') {
+          content = `
+            <div style="text-align:center;">
+              <h3 class="modal-title">Start Address Analysis</h3>
+              <div class="modal-body" style="margin-bottom:20px;">
+                Enter any blockchain address to check its security status using AI and community data.
+              </div>
+              <div style="display:flex;gap:12px;flex-direction:column;">
+                <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);border-radius:var(--radius-sm);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <span style="color:var(--text-secondary);font-size:14px;">🔗</span>
+                  <input type="text" placeholder="0x... / bc1... / SOL..." style="background:transparent;border:none;outline:none;color:var(--text-primary);font-family:Inter,sans-serif;font-size:14px;width:100%;" />
+                </div>
+                <button class="btn-flat-purple" style="width:100%;justify-content:center;" onclick="alert('Analysis started! (Old Design Demo)');closeModal();">
+                  <span>Analyze Address</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (type === 'learn') {
+          content = `
+            <div style="text-align:center;">
+              <div style="width:64px;height:64px;border-radius:var(--radius-sm);background:rgba(155,235,131,0.12);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;border:1px solid rgba(155,235,131,0.2);">🛡️</div>
+              <h3 class="modal-title">About Fradium</h3>
+              <div class="modal-body">
+                <p style="margin-bottom:12px;">Fradium is a next-generation blockchain security platform that protects users across Bitcoin, Ethereum, Solana, and ICP networks.</p>
+                <p style="margin-bottom:12px;">Our AI-powered analysis engine uses on-chain machine learning models trained on millions of transactions to detect malicious addresses in real-time.</p>
+              </div>
+              <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <span class="badge badge-green">BTC</span>
+                <span class="badge badge-purple">ETH</span>
+                <span class="badge badge-green">SOL</span>
+                <span class="badge badge-purple">ICP</span>
+              </div>
+            </div>
+          `;
+        }
+        modalBody.innerHTML = content;
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeModal = function() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // ============================================================
+      // MOBILE MENU (OLD)
+      // ============================================================
+      window.toggleMobileMenu = function() {
+        const links = document.querySelector('.navbar-links');
+        links.classList.toggle('open');
+      };
+
+    })();
+  </script>
+</body>
+</html>

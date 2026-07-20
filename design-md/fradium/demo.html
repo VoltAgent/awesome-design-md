@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fradium — Web3 Security Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       FRADIUM DESIGN SYSTEM — Complete Implementation
+       ============================================================ */
+
+    /* --- CSS Custom Properties (Design Tokens) --- */
+    :root {
+      /* Brand Colors */
+      --primary: #99E39E;
+      --secondary: #7C72FE;
+      --success: #9BE4A0;
+      --warning: #FFD74B;
+      --danger: #F1999B;
+
+      /* Backgrounds */
+      --bg-page: #000510;
+      --bg-card: #171A1C;
+      --bg-surface: rgba(255,255,255,0.05);
+      --bg-glass: rgba(255,255,255,0.05);
+      --bg-overlay: #000000;
+
+      /* Borders */
+      --border-subtle: rgba(255,255,255,0.10);
+      --border-hover: rgba(255,255,255,0.15);
+
+      /* Text */
+      --text-primary: #FFFFFF;
+      --text-secondary: #B0B6BE;
+      --text-muted: rgba(255,255,255,0.75);
+      --text-accent: #99E39E;
+      --text-danger: #F1999B;
+      --text-green: #0A4C2A;
+
+      /* Buttons */
+      --btn-green-from: #99E39E;
+      --btn-green-to: #4BB255;
+      --btn-green-text: #0A4C2A;
+      --btn-green-shadow: rgba(75,178,85,0.45);
+      --btn-green-hover-shadow: rgba(75,178,85,0.6);
+
+      --btn-purple-from: #7C72FE;
+      --btn-purple-to: #4942AA;
+      --btn-purple-text: #FFFFFF;
+      --btn-purple-shadow: rgba(73,66,170,0.45);
+      --btn-purple-hover-shadow: rgba(73,66,170,0.6);
+
+      /* Support */
+      --support-pink: #FF2C9C;
+      --support-blue: #2CDDFE;
+      --support-yellow: #FFD74B;
+      --support-cyan: #00F0FF;
+
+      /* Typography */
+      --font-sans: 'Inter', 'General Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Spacing (8pt grid) */
+      --space-xs: 4px;
+      --space-s: 8px;
+      --space-m: 16px;
+      --space-l: 32px;
+      --space-xl: 64px;
+
+      /* Border Radius */
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-card: 0 16px 48px rgba(0,0,0,0.40);
+      --shadow-button-green: 0 8px 24px var(--btn-green-shadow);
+      --shadow-button-purple: 0 8px 24px var(--btn-purple-shadow);
+      --shadow-glass: 0 16px 48px rgba(0,0,0,0.40);
+      --shadow-nav: 0 16px 48px rgba(0,0,0,0.40);
+    }
+
+    /* --- Reset & Base --- */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* --- Custom Scrollbar --- */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.2);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+    /* --- Typography --- */
+    h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); }
+
+    .h1 {
+      font-size: clamp(36px, 5vw, 64px);
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .h2 {
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .h3 {
+      font-size: clamp(22px, 2.5vw, 32px);
+      line-height: 1.2;
+      font-weight: 500;
+    }
+    .subtitle {
+      font-size: clamp(16px, 1.5vw, 20px);
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .body-text {
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 400;
+    }
+    .caption {
+      font-size: 14px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* --- Focus Visible --- */
+    *:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* ============================================================
+       COMPONENTS
+       ============================================================ */
+
+    /* --- Glassmorphism Card --- */
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glass), 0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    .glass-card-solid {
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-glass);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-card-solid:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+
+    /* --- Surface Card --- */
+    .surface-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .surface-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    /* --- Glossy Buttons --- */
+    .btn-green {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-s);
+      padding: 14px 32px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--btn-green-text);
+      background: linear-gradient(180deg, var(--btn-green-from), var(--btn-green-to));
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      box-shadow: var(--shadow-button-green);
+      transition: all 0.25s ease;
+      overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-green::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: radial-gradient(120% 60% at 50% -30%, rgba(255,255,255,0.45), transparent);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .btn-green::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: radial-gradient(120% 120% at 50% 120%, rgba(75,178,85,0.25), transparent);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .btn-green:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px var(--btn-green-hover-shadow);
+    }
+    .btn-green:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 16px var(--btn-green-shadow);
+    }
+    .btn-green:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+    .btn-green .inner-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 -2px 6px rgba(0,0,0,0.35);
+      pointer-events: none;
+    }
+    .btn-green span, .btn-green svg { position: relative; z-index: 1; }
+
+    .btn-purple {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-s);
+      padding: 14px 32px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--btn-purple-text);
+      background: linear-gradient(180deg, var(--btn-purple-from), var(--btn-purple-to));
+      border: none;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      box-shadow: var(--shadow-button-purple);
+      transition: all 0.25s ease;
+      overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-purple::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: radial-gradient(120% 60% at 50% -30%, rgba(255,255,255,0.45), transparent);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .btn-purple::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: radial-gradient(120% 120% at 50% 120%, rgba(73,66,170,0.25), transparent);
+      pointer-events: none;
+      border-radius: inherit;
+    }
+    .btn-purple:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px var(--btn-purple-hover-shadow);
+    }
+    .btn-purple:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 16px var(--btn-purple-shadow);
+    }
+    .btn-purple .inner-shadow {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 -2px 6px rgba(0,0,0,0.35);
+      pointer-events: none;
+    }
+    .btn-purple span, .btn-purple svg { position: relative; z-index: 1; }
+
+    /* Ghost button */
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-s);
+      padding: 12px 24px;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      border-color: var(--border-hover);
+      background: var(--bg-surface);
+    }
+
+    /* --- Badges --- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-safe {
+      background: linear-gradient(135deg, rgba(155,228,160,0.2), rgba(155,228,160,0.1));
+      color: var(--success);
+      border: 1px solid rgba(155,228,160,0.3);
+    }
+    .badge-risky {
+      background: linear-gradient(135deg, rgba(241,153,155,0.2), rgba(241,153,155,0.1));
+      color: var(--danger);
+      border: 1px solid rgba(241,153,155,0.3);
+    }
+    .badge-primary {
+      background: rgba(153,227,158,0.15);
+      color: var(--primary);
+      border: 1px solid rgba(153,227,158,0.3);
+    }
+    .badge-purple {
+      background: rgba(124,114,254,0.15);
+      color: var(--secondary);
+      border: 1px solid rgba(124,114,254,0.3);
+    }
+
+    /* --- Loading Skeleton --- */
+    .skeleton {
+      background: linear-gradient(90deg, #393E4B 25%, #4A4F58 50%, #393E4B 75%);
+      background-size: 200% 100%;
+      animation: shimmer 2s linear infinite;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ============================================================
+       ANIMATIONS
+       ============================================================ */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes float-slow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes ring-pulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(153,227,158,0.2); }
+      50% { box-shadow: 0 0 40px rgba(153,227,158,0.5); }
+    }
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes scan-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes ripple {
+      0% { transform: scale(0.8); opacity: 0.5; }
+      100% { transform: scale(2.5); opacity: 0; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes cardEntrance {
+      from { opacity: 0; transform: translateY(40px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes iconFloat {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.05) rotate(2deg); }
+    }
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-8px); }
+    }
+    @keyframes progressFill {
+      from { width: 0%; }
+    }
+
+    /* Animation utility classes */
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-float-slow { animation: float-slow 8s ease-in-out infinite; }
+    .animate-glow { animation: glow 3s ease-in-out infinite; }
+    .animate-pulse-gentle { animation: gentlePulse 2s ease-in-out infinite; }
+    .animate-fadeInUp { animation: fadeInUp 0.8s ease-out forwards; }
+    .animate-scaleIn { animation: scaleIn 0.6s ease-out forwards; }
+    .animate-cardEntrance { animation: cardEntrance 0.6s ease-out forwards; }
+    .animate-iconFloat { animation: iconFloat 1.5s ease-in-out infinite; }
+
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+    .stagger-5 { animation-delay: 0.5s; opacity: 0; }
+    .stagger-6 { animation-delay: 0.6s; opacity: 0; }
+    .stagger-7 { animation-delay: 0.7s; opacity: 0; }
+    .stagger-8 { animation-delay: 0.8s; opacity: 0; }
+
+    /* ============================================================
+       LAYOUT
+       ============================================================ */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-m);
+    }
+
+    /* --- Navigation / Header --- */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 16px 0;
+      background: rgba(0,5,16,0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(0,5,16,0.95);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-m);
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+    .navbar-logo-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--primary), var(--btn-green-to));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--btn-green-text);
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-l);
+      list-style: none;
+    }
+    .navbar-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+      position: relative;
+    }
+    .navbar-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+      border-radius: 1px;
+    }
+    .navbar-links a:hover {
+      color: var(--text-primary);
+    }
+    .navbar-links a:hover::after {
+      width: 100%;
+    }
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+
+    /* Mobile menu */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 8px;
+    }
+    .mobile-menu-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    /* --- Hero Section --- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 0 80px;
+      overflow: hidden;
+    }
+    .hero-bg-glow {
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(153,227,158,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg-glow-2 {
+      position: absolute;
+      bottom: -200px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(ellipse at center, rgba(124,114,254,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 800px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: rgba(153,227,158,0.1);
+      border: 1px solid rgba(153,227,158,0.25);
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: var(--space-l);
+    }
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: gentlePulse 2s ease-in-out infinite;
+    }
+    .hero h1 {
+      margin-bottom: var(--space-m);
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--primary), #7C72FE);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      margin-bottom: var(--space-l);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-m);
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+    }
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-number {
+      font-size: 32px;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* Floating cards in hero background */
+    .hero-floating-cards {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-floating-card {
+      position: absolute;
+      width: 140px;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-floating-card .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .hero-floating-card .dot.green { background: var(--success); }
+    .hero-floating-card .dot.red { background: var(--danger); }
+    .hero-floating-card .dot.purple { background: var(--secondary); }
+
+    /* --- Section common --- */
+    section {
+      padding: var(--space-xl) 0;
+      position: relative;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto var(--space-xl);
+    }
+    .section-header .badge {
+      margin-bottom: var(--space-m);
+    }
+    .section-header h2 {
+      margin-bottom: var(--space-m);
+    }
+    .section-header p {
+      color: var(--text-secondary);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* --- Features Section --- */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-m);
+    }
+    .feature-card {
+      padding: var(--space-l);
+      text-align: center;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-m);
+      font-size: 24px;
+    }
+    .feature-icon.green { background: rgba(153,227,158,0.12); }
+    .feature-icon.purple { background: rgba(124,114,254,0.12); }
+    .feature-icon.cyan { background: rgba(0,240,255,0.12); }
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--space-s);
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* --- Analysis Demo Section --- */
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-m);
+    }
+    .analysis-card {
+      padding: var(--space-l);
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .analysis-card.safe {
+      background: linear-gradient(135deg, rgba(155,228,160,0.08), rgba(155,228,160,0.03));
+      border: 1px solid rgba(155,228,160,0.2);
+    }
+    .analysis-card.risky {
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(242,175,177,0.05));
+      border: 1px solid rgba(241,153,155,0.2);
+    }
+    .analysis-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-m);
+    }
+    .analysis-card-address {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .analysis-card-address .address {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .analysis-card-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .status-dot.green { background: var(--success); box-shadow: 0 0 12px rgba(155,228,160,0.5); }
+    .status-dot.red { background: var(--danger); box-shadow: 0 0 12px rgba(241,153,155,0.5); }
+    .status-label {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .status-label.safe { color: var(--success); }
+    .status-label.risky { color: var(--danger); }
+    .analysis-card-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-m);
+    }
+    .analysis-detail-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .analysis-detail-item .label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .analysis-detail-item .value {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .analysis-card-footer {
+      margin-top: var(--space-m);
+      padding-top: var(--space-m);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .analysis-source {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .analysis-source .source-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    /* Confidence score ring */
+    .confidence-ring {
+      width: 64px;
+      height: 64px;
+      position: relative;
+    }
+    .confidence-ring svg {
+      transform: rotate(-90deg);
+    }
+    .confidence-ring .bg {
+      fill: none;
+      stroke: rgba(255,255,255,0.08);
+      stroke-width: 5;
+    }
+    .confidence-ring .progress {
+      fill: none;
+      stroke-width: 5;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.5s ease;
+    }
+    .confidence-ring .progress.green { stroke: var(--success); }
+    .confidence-ring .progress.red { stroke: var(--danger); }
+    .confidence-ring .percentage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .confidence-ring .percentage.green { color: var(--success); }
+    .confidence-ring .percentage.red { color: var(--danger); }
+
+    /* --- Scanning Animation --- */
+    .scanning-demo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-xl);
+    }
+    .scan-container {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .scan-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(153,227,158,0.15);
+    }
+    .scan-ring:nth-child(1) { animation: ripple 2.5s ease-out infinite; }
+    .scan-ring:nth-child(2) { animation: ripple 2.5s ease-out 0.5s infinite; }
+    .scan-ring:nth-child(3) { animation: ripple 2.5s ease-out 1s infinite; }
+    .scan-conic {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, transparent, rgba(153,227,158,0.3), transparent, rgba(153,227,158,0.3), transparent);
+      animation: scan-rotate 3s linear infinite;
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    }
+    .scan-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(153,227,158,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      animation: iconFloat 1.5s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
+      border: 1px solid rgba(153,227,158,0.2);
+    }
+    .scan-status {
+      text-align: center;
+      margin-top: var(--space-m);
+    }
+    .scan-status .scanning-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .scan-status .scanning-text .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      animation: dotBounce 1.4s ease-in-out infinite;
+    }
+    .scan-status .scanning-text .dot:nth-child(2) { animation-delay: 0.2s; }
+    .scan-status .scanning-text .dot:nth-child(3) { animation-delay: 0.4s; }
+
+    /* --- Token Cards --- */
+    .tokens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-m);
+    }
+    .token-card {
+      display: flex;
+      align-items: center;
+      gap: var(--space-m);
+      padding: var(--space-m);
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .token-card:hover {
+      border-color: var(--border-hover);
+      transform: translateX(4px);
+      background: rgba(255,255,255,0.06);
+    }
+    .token-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .token-icon.btc { background: linear-gradient(135deg, #F7931A, #E67E22); }
+    .token-icon.eth { background: linear-gradient(135deg, #627EEA, #4A6FD4); }
+    .token-icon.sol { background: linear-gradient(135deg, #9945FF, #14F195); }
+    .token-icon.icp { background: linear-gradient(135deg, #3B00B9, #5624FD); }
+    .token-icon.usdc { background: linear-gradient(135deg, #2775CA, #1E5FAA); }
+    .token-icon.frd { background: linear-gradient(135deg, var(--primary), var(--btn-green-to)); }
+    .token-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .token-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .token-symbol {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .token-balance {
+      text-align: right;
+    }
+    .token-balance .amount {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .token-balance .usd {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* --- Marquee / Trusted By --- */
+    .marquee-section {
+      padding: var(--space-l) 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex;
+      gap: var(--space-xl);
+      animation: marquee 20s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0.5;
+      transition: opacity 0.3s ease;
+    }
+    .marquee-item:hover { opacity: 0.8; }
+    .marquee-item .marquee-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* --- Community / Testimonials --- */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-m);
+    }
+    .community-card {
+      padding: var(--space-l);
+      border-radius: var(--radius-lg);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+    .community-card .quote {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: var(--space-m);
+    }
+    .community-card .author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+    .community-card .author-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary), var(--support-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .community-card .author-name {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .community-card .author-title {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .community-card .stars {
+      color: var(--warning);
+      letter-spacing: 2px;
+      margin-bottom: var(--space-s);
+    }
+
+    /* --- Stats / Numbers --- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-m);
+    }
+    .stat-card {
+      padding: var(--space-l);
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-4px);
+    }
+    .stat-card .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: var(--space-xs);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* --- CTA Section --- */
+    .cta-section {
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card {
+      padding: var(--space-xl);
+      text-align: center;
+      background: linear-gradient(135deg, rgba(153,227,158,0.05), rgba(124,114,254,0.05));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 200px;
+      background: radial-gradient(ellipse at center, rgba(153,227,158,0.08), transparent);
+      pointer-events: none;
+    }
+    .cta-card h2 {
+      margin-bottom: var(--space-m);
+    }
+    .cta-card p {
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto var(--space-l);
+    }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-m);
+      flex-wrap: wrap;
+    }
+
+    /* --- Footer --- */
+    .footer {
+      padding: var(--space-xl) 0 var(--space-l);
+      border-top: 1px solid var(--border-subtle);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-l);
+      margin-bottom: var(--space-xl);
+    }
+    .footer-brand p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-top: var(--space-m);
+      max-width: 300px;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: var(--space-m);
+      color: var(--text-primary);
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+    }
+    .footer-col ul li a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s ease;
+    }
+    .footer-col ul li a:hover { color: var(--primary); }
+    .footer-bottom {
+      padding-top: var(--space-m);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .footer-social {
+      display: flex;
+      gap: var(--space-m);
+    }
+    .footer-social a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-social a:hover { color: var(--primary); }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-m);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+    .modal-overlay.active .modal-content {
+      animation: scaleIn 0.3s ease-out forwards;
+    }
+    .modal-content {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: var(--space-l);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: var(--space-m);
+      right: var(--space-m);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+    .modal-close:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--text-primary);
+    }
+    .modal-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: var(--space-m);
+    }
+    .modal-body {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       PARTICLE / SPOTLIGHT EFFECT
+       ============================================================ */
+    .particles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      animation: float-particle linear infinite;
+    }
+    @keyframes float-particle {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Spotlight */
+    .spotlight {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(153,227,158,0.03) 0%, transparent 70%);
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+    .spotlight.visible {
+      opacity: 1;
+    }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 968px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .community-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .navbar-links {
+        display: none;
+      }
+      .navbar-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(0,5,16,0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 20px;
+        border-bottom: 1px solid var(--border-subtle);
+        gap: 16px;
+      }
+      .navbar-actions .btn-ghost { display: none; }
+      .mobile-menu-btn { display: block; }
+
+      .analysis-grid { grid-template-columns: 1fr; }
+      .tokens-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .community-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+
+      .hero-stats { gap: var(--space-l); }
+      .hero-stat-number { font-size: 24px; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .modal-content { padding: var(--space-m); }
+    }
+
+    /* Prefers reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- === Particles Background === -->
+  <div class="particles-container" id="particles"></div>
+
+  <!-- === Spotlight === -->
+  <div class="spotlight" id="spotlight"></div>
+
+  <!-- === Navigation === -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">
+        <div class="navbar-logo-icon">F</div>
+        <span>Fradium</span>
+      </a>
+      <ul class="navbar-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#tokens">Tokens</a></li>
+        <li><a href="#community">Community</a></li>
+      </ul>
+      <div class="navbar-actions">
+        <button class="btn-ghost" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get Started</button>
+        <button class="btn-green" onclick="openModal('scan')">
+          <span class="inner-shadow"></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span>Analyze</span>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- === Hero === -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="hero-bg-glow-2"></div>
+
+    <div class="hero-floating-cards">
+      <div class="hero-floating-card animate-float-slow" style="top:15%;left:5%;">
+        <span class="dot green"></span>
+        <span>0x1a2b...c3d4 ✓ SAFE</span>
+      </div>
+      <div class="hero-floating-card animate-float" style="top:25%;right:8%;animation-delay:1s;">
+        <span class="dot purple"></span>
+        <span>AI Analysis Complete</span>
+      </div>
+      <div class="hero-floating-card animate-float-slow" style="bottom:20%;left:3%;animation-delay:2s;">
+        <span class="dot green"></span>
+        <span>98.2% Confidence</span>
+      </div>
+      <div class="hero-floating-card animate-float" style="bottom:30%;right:5%;animation-delay:0.5s;">
+        <span class="dot red"></span>
+        <span>⚠️ Potential Risk</span>
+      </div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge animate-fadeInUp stagger-1">
+        <span class="hero-badge-dot animate-glow"></span>
+        Multi-Chain Security Platform
+      </div>
+      <h1 class="h1 animate-fadeInUp stagger-2">
+        Protect Every<br/>
+        <span class="highlight">Transaction</span>
+      </h1>
+      <p class="subtitle animate-fadeInUp stagger-3">
+        AI-powered address analysis across Bitcoin, Ethereum, Solana, and ICP.
+        Real-time risk detection, community verification, and complete transparency.
+      </p>
+      <div class="hero-actions animate-fadeInUp stagger-4">
+        <button class="btn-green" onclick="openModal('scan')">
+          <span class="inner-shadow"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          <span>Start Analysis</span>
+        </button>
+        <button class="btn-purple" onclick="openModal('learn')">
+          <span class="inner-shadow"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Learn More</span>
+        </button>
+      </div>
+      <div class="hero-stats animate-fadeInUp stagger-6">
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="1500000">0</div>
+          <div class="hero-stat-label">Addresses Analyzed</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="4">0</div>
+          <div class="hero-stat-label">Blockchains</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number" data-count="99.8">0</div>
+          <div class="hero-stat-label">Accuracy Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Marquee / Trusted By === -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marquee">
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--primary)"></span> Bitcoin Secured</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--secondary)"></span> Ethereum Verified</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--support-cyan)"></span> Solana Protected</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--support-blue)"></span> ICP Analyzed</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--warning)"></span> 1.5M+ Addresses</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--support-pink)"></span> 99.8% Accuracy</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--success)"></span> 24/7 Monitoring</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--primary)"></span> AI-Powered</span>
+      <!-- Duplicate for seamless infinite scroll -->
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--primary)"></span> Bitcoin Secured</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--secondary)"></span> Ethereum Verified</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--support-cyan)"></span> Solana Protected</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--support-blue)"></span> ICP Analyzed</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--warning)"></span> 1.5M+ Addresses</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--support-pink)"></span> 99.8% Accuracy</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--success)"></span> 24/7 Monitoring</span>
+      <span class="marquee-item"><span class="marquee-dot" style="background:var(--primary)"></span> AI-Powered</span>
+    </div>
+  </div>
+
+  <!-- === Features === -->
+  <section id="features">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-primary animate-fadeInUp">Features</div>
+        <h2 class="h2 animate-fadeInUp stagger-1">Comprehensive Security Suite</h2>
+        <p class="animate-fadeInUp stagger-2">Multi-chain analysis powered by machine learning models and community-driven verification.</p>
+      </div>
+      <div class="features-grid">
+        <div class="glass-card feature-card animate-cardEntrance stagger-1">
+          <div class="feature-icon green">🛡️</div>
+          <h3>AI Address Analysis</h3>
+          <p>Real-time risk assessment using on-chain ML models trained on millions of transactions across all supported chains.</p>
+        </div>
+        <div class="glass-card feature-card animate-cardEntrance stagger-2">
+          <div class="feature-icon purple">🔗</div>
+          <h3>Multi-Chain Support</h3>
+          <p>Analyze addresses on Bitcoin, Ethereum, Solana, and ICP from a single unified interface with consistent reporting.</p>
+        </div>
+        <div class="glass-card feature-card animate-cardEntrance stagger-3">
+          <div class="feature-icon cyan">👥</div>
+          <h3>Community Reports</h3>
+          <p>Leverage collective intelligence with community-submitted reports, voting, and stake-weighted verification.</p>
+        </div>
+        <div class="glass-card feature-card animate-cardEntrance stagger-4">
+          <div class="feature-icon purple">⚡</div>
+          <h3>Transaction Simulation</h3>
+          <p>Preview transaction outcomes and identify potentially dangerous interactions before signing.</p>
+        </div>
+        <div class="glass-card feature-card animate-cardEntrance stagger-5">
+          <div class="feature-icon green">🌐</div>
+          <h3>Browser Extension</h3>
+          <p>Seamless protection while browsing with our lightweight 375×600 popup extension featuring real-time analysis.</p>
+        </div>
+        <div class="glass-card feature-card animate-cardEntrance stagger-6">
+          <div class="feature-icon cyan">📊</div>
+          <h3>Detailed Reports</h3>
+          <p>Comprehensive analysis reports with confidence scores, risk factors, transaction history, and verification sources.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Security Analysis Demo === -->
+  <section id="security">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-purple animate-fadeInUp">Live Demo</div>
+        <h2 class="h2 animate-fadeInUp stagger-1">Address Analysis</h2>
+        <p class="animate-fadeInUp stagger-2">See how Fradium evaluates addresses in real-time with AI and community data.</p>
+      </div>
+
+      <!-- Scanning Animation Demo -->
+      <div class="glass-card scanning-demo animate-cardEntrance stagger-1" style="margin-bottom:var(--space-l);">
+        <div style="text-align:center;">
+          <div class="scan-container">
+            <div class="scan-ring"></div>
+            <div class="scan-ring"></div>
+            <div class="scan-ring"></div>
+            <div class="scan-conic"></div>
+            <div class="scan-icon">🔍</div>
+          </div>
+          <div class="scan-status">
+            <div class="scanning-text" id="scanning-text">
+              <span>Scanning</span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <div class="badge badge-primary" style="margin-top:var(--space-s);">Click Analyze to start</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+        <!-- Safe Address -->
+        <div class="analysis-card safe animate-cardEntrance stagger-2">
+          <div class="analysis-card-header">
+            <div class="analysis-card-address">
+              <div class="status-dot green"></div>
+              <div>
+                <div class="address">0x1a2b...c3d4</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Ethereum</div>
+              </div>
+            </div>
+            <div class="analysis-card-status">
+              <span class="status-dot green"></span>
+              <span class="status-label safe">IS SAFE</span>
+            </div>
+          </div>
+          <div class="analysis-card-details">
+            <div class="analysis-detail-item">
+              <span class="label">Risk Score</span>
+              <span class="value" style="color:var(--success);">2.1%</span>
+            </div>
+            <div class="analysis-detail-item" style="align-items:flex-end;">
+              <div class="confidence-ring">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle class="bg" cx="32" cy="32" r="26"/>
+                  <circle class="progress green" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" id="confidence-safe"/>
+                </svg>
+                <div class="percentage green">97.9%</div>
+              </div>
+            </div>
+          </div>
+          <div class="analysis-card-footer">
+            <div class="analysis-source">
+              <span class="source-dot"></span>
+              AI Analysis
+              <span class="source-dot" style="background:var(--secondary);margin-left:8px;"></span>
+              Community Verified
+            </div>
+            <div class="badge badge-safe">Verified</div>
+          </div>
+        </div>
+
+        <!-- Risky Address -->
+        <div class="analysis-card risky animate-cardEntrance stagger-3">
+          <div class="analysis-card-header">
+            <div class="analysis-card-address">
+              <div class="status-dot red"></div>
+              <div>
+                <div class="address">0x9z8y...x7w6</div>
+                <div style="font-size:11px;color:var(--text-secondary);">Ethereum</div>
+              </div>
+            </div>
+            <div class="analysis-card-status">
+              <span class="status-dot red"></span>
+              <span class="status-label risky">IS NOT SAFE</span>
+            </div>
+          </div>
+          <div class="analysis-card-details">
+            <div class="analysis-detail-item">
+              <span class="label">Risk Score</span>
+              <span class="value" style="color:var(--danger);">87.4%</span>
+            </div>
+            <div class="analysis-detail-item" style="align-items:flex-end;">
+              <div class="confidence-ring">
+                <svg width="64" height="64" viewBox="0 0 64 64">
+                  <circle class="bg" cx="32" cy="32" r="26"/>
+                  <circle class="progress red" cx="32" cy="32" r="26" stroke-dasharray="163.36" stroke-dashoffset="163.36" id="confidence-risky"/>
+                </svg>
+                <div class="percentage red">12.6%</div>
+              </div>
+            </div>
+          </div>
+          <div class="analysis-card-footer">
+            <div class="analysis-source">
+              <span class="source-dot"></span>
+              AI Analysis
+              <span class="source-dot" style="background:var(--danger);margin-left:8px;"></span>
+              3 Community Reports
+            </div>
+            <div class="badge badge-risky">⚠️ Warning</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Tokens === -->
+  <section id="tokens">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-primary animate-fadeInUp">Portfolio</div>
+        <h2 class="h2 animate-fadeInUp stagger-1">Multi-Chain Assets</h2>
+        <p class="animate-fadeInUp stagger-2">Monitor your tokens across all supported blockchains in real-time.</p>
+      </div>
+      <div class="tokens-grid">
+        <div class="token-card animate-cardEntrance stagger-1">
+          <div class="token-icon btc">₿</div>
+          <div class="token-info">
+            <div class="token-name">Bitcoin</div>
+            <div class="token-symbol">BTC</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">0.425</div>
+            <div class="usd">$28,432.50</div>
+          </div>
+        </div>
+        <div class="token-card animate-cardEntrance stagger-2">
+          <div class="token-icon eth">♦</div>
+          <div class="token-info">
+            <div class="token-name">Ethereum</div>
+            <div class="token-symbol">ETH</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">3.82</div>
+            <div class="usd">$12,839.40</div>
+          </div>
+        </div>
+        <div class="token-card animate-cardEntrance stagger-3">
+          <div class="token-icon sol">◎</div>
+          <div class="token-info">
+            <div class="token-name">Solana</div>
+            <div class="token-symbol">SOL</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">45.0</div>
+            <div class="usd">$6,975.00</div>
+          </div>
+        </div>
+        <div class="token-card animate-cardEntrance stagger-4">
+          <div class="token-icon icp">☀</div>
+          <div class="token-info">
+            <div class="token-name">Internet Computer</div>
+            <div class="token-symbol">ICP</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">125.0</div>
+            <div class="usd">$11,562.50</div>
+          </div>
+        </div>
+        <div class="token-card animate-cardEntrance stagger-5">
+          <div class="token-icon usdc">$</div>
+          <div class="token-info">
+            <div class="token-name">USD Coin</div>
+            <div class="token-symbol">USDC</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">5,000.00</div>
+            <div class="usd">$5,000.00</div>
+          </div>
+        </div>
+        <div class="token-card animate-cardEntrance stagger-6">
+          <div class="token-icon frd">F</div>
+          <div class="token-info">
+            <div class="token-name">Fradium</div>
+            <div class="token-symbol">FRD</div>
+          </div>
+          <div class="token-balance">
+            <div class="amount">10,000</div>
+            <div class="usd">$2,450.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Stats === -->
+  <section>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card animate-cardEntrance stagger-1">
+          <div class="stat-number" data-count="1500000">0</div>
+          <div class="stat-label">Addresses Analyzed</div>
+        </div>
+        <div class="stat-card animate-cardEntrance stagger-2">
+          <div class="stat-number" data-count="4">0</div>
+          <div class="stat-label">Supported Chains</div>
+        </div>
+        <div class="stat-card animate-cardEntrance stagger-3">
+          <div class="stat-number" data-count="25000">0</div>
+          <div class="stat-label">Community Reports</div>
+        </div>
+        <div class="stat-card animate-cardEntrance stagger-4">
+          <div class="stat-number" data-count="500000">0</div>
+          <div class="stat-label">Users Protected</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Community === -->
+  <section id="community">
+    <div class="container">
+      <div class="section-header">
+        <div class="badge badge-purple animate-fadeInUp">Testimonials</div>
+        <h2 class="h2 animate-fadeInUp stagger-1">Trusted by the Community</h2>
+        <p class="animate-fadeInUp stagger-2">Hear from users who rely on Fradium for their daily crypto security.</p>
+      </div>
+      <div class="community-grid">
+        <div class="community-card animate-cardEntrance stagger-1">
+          <div class="stars">★★★★★</div>
+          <div class="quote">"Fradium's AI analysis caught a phishing address that looked completely legitimate. Absolutely essential tool for anyone in DeFi."</div>
+          <div class="author">
+            <div class="author-avatar">AK</div>
+            <div>
+              <div class="author-name">Alex K.</div>
+              <div class="author-title">DeFi Developer</div>
+            </div>
+          </div>
+        </div>
+        <div class="community-card animate-cardEntrance stagger-2">
+          <div class="stars">★★★★★</div>
+          <div class="quote">"The multi-chain support is incredible. Being able to check addresses across BTC, ETH, SOL, and ICP in one place saves me hours."</div>
+          <div class="author">
+            <div class="author-avatar">SM</div>
+            <div>
+              <div class="author-name">Sarah M.</div>
+              <div class="author-title">Crypto Trader</div>
+            </div>
+          </div>
+        </div>
+        <div class="community-card animate-cardEntrance stagger-3">
+          <div class="stars">★★★★★</div>
+          <div class="quote">"Community verification gives me confidence that I'm making safe transactions. The stake-weighted voting system prevents spam."</div>
+          <div class="author">
+            <div class="author-avatar">RJ</div>
+            <div>
+              <div class="author-name">Raj J.</div>
+              <div class="author-title">Security Researcher</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === CTA === -->
+  <section id="cta" class="cta-section">
+    <div class="container">
+      <div class="cta-card animate-cardEntrance">
+        <h2 class="h2">Secure Your Crypto<br/>Journey Today</h2>
+        <p>Join thousands of users who trust Fradium to protect their multi-chain transactions with AI-powered analysis and community verification.</p>
+        <div class="cta-actions">
+          <button class="btn-green" onclick="openModal('scan')">
+            <span class="inner-shadow"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Get Started Free</span>
+          </button>
+          <button class="btn-purple" onclick="openModal('learn')">
+            <span class="inner-shadow"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            <span>View Docs</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === Footer === -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="navbar-logo" style="display:inline-flex;">
+            <div class="navbar-logo-icon">F</div>
+            <span>Fradium</span>
+          </a>
+          <p>AI-powered multi-chain blockchain security platform protecting every transaction with real-time analysis and community verification.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">Features</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">Extension</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Chains</h4>
+          <ul>
+            <li><a href="#">Bitcoin</a></li>
+            <li><a href="#">Ethereum</a></li>
+            <li><a href="#">Solana</a></li>
+            <li><a href="#">ICP</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Fradium. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter/X">𝕏</a>
+          <a href="#" aria-label="GitHub">⌨</a>
+          <a href="#" aria-label="Discord">💬</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- === Modal Overlay === -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div id="modal-body">
+        <!-- Dynamic content -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ============================================================
+      // PARTICLES
+      // ============================================================
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.opacity = Math.random() * 0.5 + 0.1;
+        particle.style.animationDuration = (Math.random() * 15 + 20) + 's';
+        particle.style.animationDelay = (Math.random() * 20) + 's';
+        particlesContainer.appendChild(particle);
+      }
+
+      // ============================================================
+      // SPOTLIGHT FOLLOW
+      // ============================================================
+      const spotlight = document.getElementById('spotlight');
+      let spotlightTimeout;
+
+      document.addEventListener('mousemove', (e) => {
+        spotlight.style.left = e.clientX + 'px';
+        spotlight.style.top = e.clientY + 'px';
+        spotlight.classList.add('visible');
+        clearTimeout(spotlightTimeout);
+        spotlightTimeout = setTimeout(() => {
+          spotlight.classList.remove('visible');
+        }, 2000);
+      });
+
+      // ============================================================
+      // NAVBAR SCROLL
+      // ============================================================
+      const navbar = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+
+      // ============================================================
+      // COUNTER ANIMATION (Intersection Observer)
+      // ============================================================
+      function animateCounter(el, target) {
+        const isDecimal = target % 1 !== 0;
+        const duration = 2000;
+        const start = performance.now();
+
+        function update(now) {
+          const elapsed = now - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = eased * target;
+
+          if (isDecimal) {
+            el.textContent = current.toFixed(1);
+          } else if (target >= 1000000) {
+            el.textContent = Math.floor(current).toLocaleString();
+          } else if (target >= 1000) {
+            el.textContent = Math.floor(current).toLocaleString();
+          } else {
+            el.textContent = Math.floor(current);
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(update);
+          } else {
+            if (isDecimal) {
+              el.textContent = target.toFixed(1);
+            } else {
+              el.textContent = Math.floor(target).toLocaleString();
+            }
+          }
+        }
+        requestAnimationFrame(update);
+      }
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const target = parseFloat(el.getAttribute('data-count'));
+            if (target && !el.dataset.counted) {
+              el.dataset.counted = 'true';
+              animateCounter(el, target);
+            }
+          }
+        });
+      }, { threshold: 0.3 });
+
+      document.querySelectorAll('[data-count]').forEach(el => {
+        counterObserver.observe(el);
+      });
+
+      // ============================================================
+      // CONFIDENCE RING ANIMATION
+      // ============================================================
+      function animateRing(elementId, percentage) {
+        const circle = document.getElementById(elementId);
+        if (!circle) return;
+        const radius = 26;
+        const circumference = 2 * Math.PI * radius;
+        circle.style.strokeDasharray = circumference;
+
+        const offset = circumference - (percentage / 100) * circumference;
+        circle.style.strokeDashoffset = circumference;
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              setTimeout(() => {
+                circle.style.strokeDashoffset = offset;
+              }, 300);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        observer.observe(circle);
+      }
+
+      animateRing('confidence-safe', 97.9);
+      animateRing('confidence-risky', 12.6);
+
+      // ============================================================
+      // SCROLL ANIMATION (Fade in on scroll)
+      // ============================================================
+      const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const el = entry.target;
+            const animClass = Array.from(el.classList).find(c =>
+              c.startsWith('animate-') || c.startsWith('stagger-')
+            );
+            if (animClass && animClass.startsWith('animat')) {
+              // Re-trigger animation
+              el.style.animation = 'none';
+              void el.offsetHeight;
+              el.style.animation = '';
+            }
+            scrollObserver.unobserve(el);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.animate-cardEntrance, .animate-fadeInUp, .animate-scaleIn').forEach(el => {
+        scrollObserver.observe(el);
+      });
+
+      // ============================================================
+      // MODAL
+      // ============================================================
+      const modalOverlay = document.getElementById('modal-overlay');
+      const modalBody = document.getElementById('modal-body');
+
+      window.openModal = function(type) {
+        let content = '';
+        if (type === 'scan') {
+          content = `
+            <div style="text-align:center;">
+              <div class="scan-container" style="margin:0 auto 24px;width:120px;height:120px;">
+                <div class="scan-ring" style="border-color:rgba(124,114,254,0.15);"></div>
+                <div class="scan-ring" style="border-color:rgba(124,114,254,0.15);"></div>
+                <div class="scan-ring" style="border-color:rgba(124,114,254,0.15);"></div>
+                <div class="scan-conic" style="background:conic-gradient(from 0deg, transparent, rgba(124,114,254,0.3), transparent, rgba(124,114,254,0.3), transparent);"></div>
+                <div class="scan-icon" style="width:40px;height:40px;font-size:18px;background:rgba(124,114,254,0.12);border-color:rgba(124,114,254,0.2);">🔍</div>
+              </div>
+              <h3 class="modal-title">Start Address Analysis</h3>
+              <div class="modal-body" style="margin-bottom:20px;">
+                Enter any blockchain address to analyze its security status using AI and community data.
+              </div>
+              <div style="display:flex;gap:12px;flex-direction:column;">
+                <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:14px 16px;display:flex;align-items:center;gap:10px;">
+                  <span style="color:var(--text-secondary);font-size:14px;">🔗</span>
+                  <input type="text" placeholder="0x... / bc1... / SOL..." style="background:transparent;border:none;outline:none;color:var(--text-primary);font-family:var(--font-mono);font-size:14px;width:100%;" />
+                </div>
+                <button class="btn-purple" style="width:100%;padding:14px;" onclick="alert('Analysis started! (Demo)');closeModal();">
+                  <span class="inner-shadow"></span>
+                  <span>Analyze Address</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (type === 'learn') {
+          content = `
+            <div style="text-align:center;">
+              <div style="width:64px;height:64px;border-radius:50%;background:rgba(153,227,158,0.12);display:flex;align-items:center;justify-content:center;font-size:28px;margin:0 auto 16px;border:1px solid rgba(153,227,158,0.2);">🛡️</div>
+              <h3 class="modal-title">About Fradium</h3>
+              <div class="modal-body">
+                <p style="margin-bottom:12px;">Fradium is a next-generation blockchain security platform that protects users across Bitcoin, Ethereum, Solana, and ICP networks.</p>
+                <p style="margin-bottom:12px;">Our AI-powered analysis engine uses on-chain machine learning models trained on millions of transactions to detect malicious addresses, phishing attempts, and risky interactions in real-time.</p>
+                <p>Combined with community-driven verification through stake-weighted voting, Fradium provides comprehensive protection for all your crypto transactions.</p>
+              </div>
+              <div style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                <span class="badge badge-primary">BTC</span>
+                <span class="badge badge-purple">ETH</span>
+                <span class="badge badge-primary">SOL</span>
+                <span class="badge badge-purple">ICP</span>
+              </div>
+            </div>
+          `;
+        }
+        modalBody.innerHTML = content;
+        modalOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      };
+
+      window.closeModal = function() {
+        modalOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      // ============================================================
+      // MOBILE MENU
+      // ============================================================
+      window.toggleMobileMenu = function() {
+        const links = document.querySelector('.navbar-links');
+        links.classList.toggle('open');
+      };
+
+    })();
+  </script>
+</body>
+</html>
