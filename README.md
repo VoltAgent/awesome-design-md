@@ -17,7 +17,7 @@
 <div align="center">
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![DESIGN.md Count](https://img.shields.io/badge/DESIGN.md%20count-84-10b981?style=classic)
+![DESIGN.md Count](https://img.shields.io/badge/DESIGN.md%20count-134-10b981?style=classic)
 [![Last Update](https://img.shields.io/github/last-commit/VoltAgent/awesome-design-md?label=Last%20update&style=classic)](https://github.com/VoltAgent/awesome-design-md)
 [![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
 [![Official MCP Servers](https://img.shields.io/badge/Official-MCP%20Servers-c2410c?style=classic&logo=github&logoColor=white&labelColor=24292f)](https://github.com/VoltAgent/official-mcp-servers)
@@ -34,7 +34,7 @@ Built with real design depth — including analyzed patterns, tokens, and rules 
 
 ## What is DESIGN.md?
 
-[DESIGN.md](https://stitch.withgoogle.com/docs/design-md/overview/) is a new concept introduced by Google Stitch. A plain-text design system document that AI agents read to generate consistent UI.
+DESIGN.md is a plain-text design system document that AI agents read to generate consistent UI.
 
 It's just a markdown file. No Figma exports, no JSON schemas, no special tooling. Drop it into your project root and any AI coding agent or Google Stitch instantly understands how your UI should look. Markdown is the format LLMs read best, so there's nothing to parse or configure.
 
@@ -86,71 +86,114 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 
 ### AI & LLM Platforms
 
+- [**Anthropic**](design-md/anthropic/DESIGN.md) - AI safety lab. Warm ivory paper, sans lead-ins running into serif sentences, oat-toned pills
+- [**Character.AI**](design-md/character/DESIGN.md) - AI companion chat. Quiet zinc-grey shell, single near-black pill CTA, floating sign-up card
 - [**Claude**](https://getdesign.md/claude/design-md) - Anthropic's AI assistant. Warm terracotta accent, clean editorial layout
 - [**Cohere**](https://getdesign.md/cohere/design-md) - Enterprise AI platform. Vibrant gradients, data-rich dashboard aesthetic
+- [**DeepSeek**](design-md/deepseek/DESIGN.md) - Open-weight LLM lab. Glass prompt box in a pale blue sky, thin Montserrat headlines
 - [**ElevenLabs**](https://getdesign.md/elevenlabs/design-md) - AI voice platform. Dark cinematic UI, audio-waveform aesthetics
+- [**Gemini**](design-md/gemini/DESIGN.md) - Google's AI assistant. Warm off-white chat shell, floating prompt pill, soft sky-blue glow
+- [**Hugging Face**](design-md/huggingface/DESIGN.md) - AI model hub. Developer-dense white hub, black pill buttons, IBM Plex Mono repo names
 - [**Jobright**](https://getdesign.md/jobright/design-md) - AI job-hunting platform. Spring-mint green, black pill buttons, condensed Titillium headlines
+- [**LangChain**](design-md/langchain/DESIGN.md) - Agent engineering platform. Near-black canvas lit in ice blue, ultra-light headlines, monospaced UI voice
+- [**Midjourney**](design-md/midjourney/DESIGN.md) - AI image generation. Midnight-indigo landing in JetBrains Mono, glass pill buttons, near-white app shell
 - [**Minimax**](https://getdesign.md/minimax/design-md) - AI model provider. Bold dark interface with neon accents
 - [**Mistral AI**](https://getdesign.md/mistral.ai/design-md) - Open-weight LLM provider. French-engineered minimalism, purple-toned
 - [**Ollama**](https://getdesign.md/ollama/design-md) - Run LLMs locally. Terminal-first, monochrome simplicity
+- [**OpenAI**](design-md/openai/DESIGN.md) - AI research and products. Editorial near-monochrome stage, black ink on paper white, full-bleed imagery
 - [**OpenCode AI**](https://getdesign.md/opencode.ai/design-md) - AI coding platform. Developer-centric dark theme
+- [**Perplexity**](design-md/perplexity/DESIGN.md) - AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills
 - [**Replicate**](https://getdesign.md/replicate/design-md) - Run ML models via API. Clean white canvas, code-forward
 - [**Runway**](https://getdesign.md/runwayml/design-md) - AI creative-tools platform with an editorial film-festival aesthetic — cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs.
 - [**Together AI**](https://getdesign.md/together.ai/design-md) - Open-source AI infrastructure. Technical, blueprint-style design
+- [**v0**](design-md/v0/DESIGN.md) - AI app builder. Near-monochrome off-white canvas, single prompt box, tightly tracked Geist headlines
 - [**VoltAgent**](https://getdesign.md/voltagent/design-md) - AI agent framework. Void-black canvas, emerald accent, terminal-native
 - [**xAI**](https://getdesign.md/x.ai/design-md) - Elon Musk's AI lab. Stark monochrome, futuristic minimalism
 
 ### Developer Tools & IDEs
 
+- [**Bitbucket**](design-md/bitbucket/DESIGN.md) - Git code hosting. One saturated Atlassian blue, Charlie Display headlines, pill CTAs, angled color bands
 - [**Cursor**](https://getdesign.md/cursor/design-md) - AI-first code editor. Sleek dark interface, gradient accents
 - [**Expo**](https://getdesign.md/expo/design-md) - React Native platform. Dark theme, tight letter-spacing, code-centric
+- [**GitHub**](design-md/github/DESIGN.md) - Code hosting platform. Graph-paper grid framing, light and pure-black themes, Mona Sans headlines
+- [**GitLab**](design-md/gitlab/DESIGN.md) - DevSecOps platform. Square-cornered graphite and paper-white bands, GitLab Sans, gradient accents
+- [**Jenkins**](design-md/jenkins/DESIGN.md) - Open-source automation server. Document-first white pages, charcoal top bar, cerulean footer
 - [**Lovable**](https://getdesign.md/lovable/design-md) - AI full-stack builder. Playful gradients, friendly dev aesthetic
+- [**Nuxt**](design-md/nuxt/DESIGN.md) - Vue framework. Dark-native neutrals, Outfit display type, single mint-green accent
 - [**Raycast**](https://getdesign.md/raycast/design-md) - Productivity launcher. Sleek dark chrome, vibrant gradient accents
+- [**Replit**](design-md/replit/DESIGN.md) - AI app builder and IDE. Warm cream canvas, glowing prompt box, orange actions, peach bento tiles
+- [**Retool**](design-md/retool/DESIGN.md) - Internal-tools builder. Warm charcoal and bone, light Saans headlines, bone pill buttons, hairline grids
+- [**Storybook**](design-md/storybook/DESIGN.md) - UI component workshop. Midnight-navy home with pink and blue glows, bright white catalog pages
 - [**Superhuman**](https://getdesign.md/superhuman/design-md) - Fast email client. Premium dark UI, keyboard-first, purple glow
+- [**Svelte**](design-md/svelte/DESIGN.md) - Web framework. Editorial near-white paper, DM Serif Display headlines, manual-like reading pages
+- [**Tailwind CSS**](design-md/tailwindcss/DESIGN.md) - Utility-first CSS framework. White drafting sheet with faint rules, huge tight Inter headlines
 - [**Vercel**](https://getdesign.md/vercel/design-md) - Frontend deployment platform. Black and white precision, Geist font
+- [**Vite**](design-md/vite/DESIGN.md) - Frontend build tool. Dark hairline-ruled cells, grainy electric-violet texture
 - [**Warp**](https://getdesign.md/warp/design-md) - Modern terminal. Dark IDE-like interface, block-based command UI
 
 ### Backend, Database & DevOps
 
+- [**Algolia**](design-md/algolia/DESIGN.md) - Search and discovery API. Midnight-navy bands, tightly tracked Sora headlines, electric-blue gradient CTAs
+- [**CircleCI**](design-md/circleci/DESIGN.md) - CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines
 - [**ClickHouse**](https://getdesign.md/clickhouse/design-md) - Fast analytics database. Yellow-accented, technical documentation style
 - [**Composio**](https://getdesign.md/composio/design-md) - Tool integration platform. Modern dark with colorful integration icons
+- [**Databricks**](design-md/databricks/DESIGN.md) - Data and AI platform. White and warm-stone bands, deep navy-teal sections, DM Sans and DM Mono
+- [**Docker**](design-md/docker/DESIGN.md) - Container platform. Warm off-white with near-black and electric-blue bands, GT Planar type
 - [**HashiCorp**](https://getdesign.md/hashicorp/design-md) - Infrastructure automation. Enterprise-clean, black and white
+- [**Mixpanel**](design-md/mixpanel/DESIGN.md) - Product analytics. Pale hairline-ruled pages, Garnett type, prismatic violet-to-coral glow
 - [**MongoDB**](https://getdesign.md/mongodb/design-md) - Document database. Green leaf branding, developer documentation focus
+- [**Netlify**](design-md/netlify/DESIGN.md) - Web deployment platform. Large rounded white stages, tight Systemia headlines, electric-cyan pill
 - [**Oracle**](https://getdesign.md/oracle/design-md) - Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark
+- [**PlanetScale**](design-md/planetscale/DESIGN.md) - Serverless database. Plain-text manual look, single 16px monospace size, ASCII diagrams
 - [**PostHog**](https://getdesign.md/posthog/design-md) - Product analytics. Playful hedgehog branding, developer-friendly dark UI
+- [**Prisma**](design-md/prisma/DESIGN.md) - TypeScript ORM and database. Soft white cards on paper grain, near-black pills, Sora display
 - [**Sanity**](https://getdesign.md/sanity/design-md) - Headless content platform with a dark-first editorial marketing surface — 112px display type, IBM Plex Mono technical eyebrows, and a single coral-red accent reserved for the highest-priority CTA.
 - [**Sentry**](https://getdesign.md/sentry/design-md) - Error monitoring. Dark dashboard, data-dense, pink-purple accent
+- [**Snowflake**](design-md/snowflake/DESIGN.md) - Data cloud. White and cool-grey bands, one sky-blue action color, heavy Texta display type
 - [**Supabase**](https://getdesign.md/supabase/design-md) - Open-source Firebase alternative. Dark emerald theme, code-first
 
 ### Productivity & SaaS
 
+- [**Arc**](design-md/arc/DESIGN.md) - Web browser. Single-page farewell letter, handwritten signature band, soft Exposure serif
+- [**Basecamp**](design-md/basecamp/DESIGN.md) - Project management. Document-like pages on rotating pastel canvases, yellow marker highlights
 - [**Cal.com**](https://getdesign.md/cal/design-md) - Open-source scheduling. Clean neutral UI, developer-oriented simplicity
+- [**Gamma**](design-md/gamma/DESIGN.md) - AI presentations. Starry navy night to bright sky gradients, rounded ES Build display type
+- [**GitBook**](design-md/gitbook/DESIGN.md) - Documentation platform. Paper-white pages, warm near-black pills, hot-orange headline highlight
 - [**Intercom**](https://getdesign.md/intercom/design-md) - Customer messaging. Friendly blue palette, conversational UI patterns
 - [**Linear**](https://getdesign.md/linear.app/design-md) - Project management for engineers. Ultra-minimal, precise, purple accent
+- [**Loom**](design-md/loom/DESIGN.md) - Async video messaging. Crisp white paper, confident cobalt blue, pillowy rounded surfaces
 - [**Mintlify**](https://getdesign.md/mintlify/design-md) - Documentation platform. Clean, green-accented, reading-optimized
+- [**monday.com**](design-md/monday/DESIGN.md) - Work OS. Heavy Poppins display, electric-indigo CTA, multi-status accent palette
 - [**Notion**](https://getdesign.md/notion/design-md) - All-in-one workspace. Warm minimalism, serif headings, soft surfaces
 - [**Resend**](https://getdesign.md/resend/design-md) - Email API for developers. Minimal dark theme, monospace accents
 - [**SAP**](https://getdesign.md/sap/design-md) - Enterprise business software. White canvas, flat blue bands, application-frame chrome
+- [**Todoist**](design-md/todoist/DESIGN.md) - Task manager. Warm off-white page, Graphik headlines, single tactile red action
 - [**Zapier**](https://getdesign.md/zapier/design-md) - Automation platform. Warm orange, friendly illustration-driven
 
 ### Design & Creative Tools
 
 - [**Airtable**](https://getdesign.md/airtable/design-md) - Spreadsheet-database hybrid. Colorful, friendly, structured data aesthetic
 - [**Clay**](https://getdesign.md/clay/design-md) - Creative agency. Organic shapes, soft gradients, art-directed layout
+- [**Dribbble**](design-md/dribbble/DESIGN.md) - Designer showcase and hiring. Gallery-first white pages, Mona Sans, near-black pills, pink accents
 - [**Figma**](https://getdesign.md/figma/design-md) - Collaborative design tool. Vibrant multi-color, playful yet professional
 - [**Framer**](https://getdesign.md/framer/design-md) - Website builder. Bold black and blue, motion-first, design-forward
 - [**Miro**](https://getdesign.md/miro/design-md) - Visual collaboration. Bright yellow accent, infinite canvas aesthetic
+- [**Sketch**](design-md/sketch/DESIGN.md) - Mac design tool. Reckless serif over Inter, soft grey canvases, glossy black pills with pastel halos
 - [**Webflow**](https://getdesign.md/webflow/design-md) - Visual web builder. Blue-accented, polished marketing site aesthetic
 
 ### Fintech & Crypto
 
 - [**Binance**](https://getdesign.md/binance/design-md) - Crypto exchange. Bold Binance Yellow on monochrome, trading-floor urgency
+- [**Chase**](design-md/chase/DESIGN.md) - Consumer banking. Saturated Chase Blue, separate account-opening green, Open Sans throughout
 - [**Coinbase**](https://getdesign.md/coinbase/design-md) - Crypto exchange. Clean blue identity, trust-focused, institutional feel
 - [**Kraken**](https://getdesign.md/kraken/design-md) - Crypto trading platform. Purple-accented dark UI, data-dense dashboards
 - [**Mastercard**](https://getdesign.md/mastercard/design-md) - Global payments network. Warm cream canvas, orbital pill shapes, editorial warmth
 - [**Mercury**](https://getdesign.md/mercury/design-md) - Startup banking platform. Ink-violet night world, indigo action pill, light custom sans
 - [**NerdWallet**](https://getdesign.md/nerdwallet/design-md) - Personal finance comparison platform. Deep spruce green, mint washes, near-square corners
+- [**PayPal**](design-md/paypal/DESIGN.md) - Digital payments. Monochrome-first, colossal weight-900 headlines, full-bleed color moments
+- [**Ramp**](design-md/ramp/DESIGN.md) - Spend management. Near-monochrome white and stone, one grotesque face, acid-lime primary
 - [**Revolut**](https://getdesign.md/revolut/design-md) - Digital banking. Sleek dark interface, gradient cards, fintech precision
+- [**Square**](design-md/squareup/DESIGN.md) - Commerce platform. High-contrast display serif, geometric sans, Square Blue pill CTAs
 - [**Stripe**](https://getdesign.md/stripe/design-md) - Payment infrastructure. Signature purple gradients, weight-300 elegance
 - [**Wise**](https://getdesign.md/wise/design-md) - International money transfer. Bright green accent, friendly and clear
 
@@ -160,6 +203,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - [**Meta**](https://getdesign.md/meta/design-md) - Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs
 - [**mydealz**](https://getdesign.md/mydealz/design-md) - German deals community. Dense white-card feed, hot and cold voting pill, brand green
 - [**Nike**](https://getdesign.md/nike/design-md) - Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography
+- [**Saint Laurent**](design-md/ysl/DESIGN.md) - Luxury fashion house. Severe black-on-white storefront, small uppercase Helvetica, square corners
 - [**Shopify**](https://getdesign.md/shopify/design-md) - E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type
 - [**Starbucks**](https://getdesign.md/starbucks/design-md) - Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography
 
@@ -169,6 +213,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - [**Al Jazeera**](https://getdesign.md/aljazeera/design-md) - Global news network. Flat white paper, dense Roboto headlines, orange signature and live red
 - [**Apple**](https://getdesign.md/apple/design-md) - Consumer electronics. Premium white space, SF Pro, cinematic imagery
 - [**DJI**](https://getdesign.md/dji/design-md) - Drone and camera maker. Studio product tiles, engineering-blue pills, tight Open Sans
+- [**Ghost**](design-md/ghost/DESIGN.md) - Open-source publishing. Bold Inter, white, slate and navy bands, small black 6px buttons
 - [**HP**](https://getdesign.md/hp/design-md) - PC and printer maker. Pure white canvas, HP Electric Blue signal CTA, geometric Forma DJR Micro, blue chevron decorations
 - [**IBM**](https://getdesign.md/ibm/design-md) - Enterprise technology. Carbon design system, structured blue palette
 - [**NVIDIA**](https://getdesign.md/nvidia/design-md) - GPU computing. Green-black energy, technical power aesthetic
@@ -177,10 +222,18 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - [**PlayStation**](https://getdesign.md/playstation/design-md) - Gaming console retail. Three-surface channel layout, cyan hover-scale interaction
 - [**SpaceX**](https://getdesign.md/spacex/design-md) - Space technology. Stark black and white, full-bleed imagery, futuristic
 - [**Spotify**](https://getdesign.md/spotify/design-md) - Music streaming. Vibrant green on dark, bold type, album-art-driven
+- [**Suno**](design-md/suno/DESIGN.md) - AI music creation. Near-black listening room, ivory pill buttons, Editorial New serif
 - [**The Verge**](https://getdesign.md/theverge/design-md) - Tech editorial media. Acid-mint and ultraviolet accents, Manuka display type
+- [**Threads**](design-md/threads/DESIGN.md) - Social app by Meta. Monochrome content-first shell, black pill buttons, hairline post rows
 - [**Uber**](https://getdesign.md/uber/design-md) - Mobility platform. Bold black and white, tight type, urban energy
 - [**Vodafone**](https://getdesign.md/vodafone/design-md) - Global telecom brand. Monumental uppercase display, Vodafone Red chapter bands
 - [**WIRED**](https://getdesign.md/wired/design-md) - Tech magazine. Paper-white broadsheet density, custom serif, ink-blue links
+
+### Enterprise & Consulting
+
+- [**Deloitte**](design-md/deloitte/DESIGN.md) - Global consultancy. Charcoal navigation, photographic hero scrims, decisive teal accent
+- [**McKinsey**](design-md/mckinsey/DESIGN.md) - Management consulting. Light oversized headlines, full-bleed photography, zero-radius corners
+- [**Palantir**](design-md/palantir/DESIGN.md) - Data and defense software. Stark dark industrial system, technical monospace details
 
 ### Automotive
 
