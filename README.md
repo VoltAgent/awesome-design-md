@@ -240,7 +240,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 Before opening a PR, please [open an issue](https://github.com/VoltAgent/awesome-design-md/issues) first to discuss your idea and get feedback from maintainers.
 
-
 ## License
 
 MIT License - see [LICENSE](LICENSE)
