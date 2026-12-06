@@ -14,11 +14,13 @@ If you notice issues with an existing file:
 2. Open the site's `DESIGN.md`
 3. Compare against the live site
 4. Fix incorrect hex values, missing tokens, or weak descriptions
-5. Update the `preview.html` and `preview-dark.html` if your changes affect displayed tokens
-6. Open a PR with before/after rationale
+5. Open a PR with before/after rationale
 
+### Request a New DESIGN.md
 
-We cannot accept DESIGN.md pull requests to maintain the quality of the existing collection.
+To maintain the quality of the collection, we do not accept pull requests that add new DESIGN.md files. New entries are curated by the maintainers.
+
+To suggest a site, use the [DESIGN.md request form](https://github.com/VoltAgent/awesome-design-md/issues/new?template=design-md-request.yml) or [getdesign.md/request](https://getdesign.md/request). Requests are public issues, so do not include your email address or other personal information.
 
 ## License
 
