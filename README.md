@@ -130,6 +130,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - [**Vercel**](https://getdesign.md/vercel/design-md) - Frontend deployment platform. Black and white precision, Geist font
 - [**Vite**](https://getdesign.md/vite/design-md) - Frontend build tool. Dark hairline-ruled cells, grainy electric-violet texture
 - [**Warp**](https://getdesign.md/warp/design-md) - Modern terminal. Dark IDE-like interface, block-based command UI
+- [SpecStream](https://specstream.ai): Live web data engine with cited web search, page extraction, structured public datasets, and MCP support.
 
 ### Backend, Database & DevOps
 
