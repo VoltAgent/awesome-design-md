@@ -7,22 +7,17 @@ body:
   - type: markdown
     attributes:
       value: |
-        Fill out the form below to request a DESIGN.md generation for your website.
+        Fill out the form below to request a DESIGN.md generation for a website.
+
+        **This issue is public.** Do not include your email address or any other personal information. If you want the DESIGN.md delivered privately, use [getdesign.md/request](https://getdesign.md/request) instead.
+
+        Before submitting, check that the site is not already in the [collection](https://github.com/VoltAgent/awesome-design-md#collection).
   - type: input
     id: website
     attributes:
       label: Website URL
-      description: The website you want us to generate DESIGN.md for
+      description: The full address of a real, publicly reachable website
       placeholder: https://example.com
-    validations:
-      required: true
-
-  - type: input
-    id: email
-    attributes:
-      label: Delivery Email
-      description: Email address where we should send the generated DESIGN.md
-      placeholder: you@example.com
     validations:
       required: true
 
