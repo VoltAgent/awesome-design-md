@@ -269,19 +269,13 @@ Every file follows the [Stitch DESIGN.md format](https://stitch.withgoogle.com/d
 | 8 | Responsive Behavior | Breakpoints, touch targets, collapsing strategy |
 | 9 | Agent Prompt Guide | Quick color reference, ready-to-use prompts |
 
-Each site includes:
-
-| File | Purpose |
-|------|---------|
-| `DESIGN.md` | The design system (what agents read) |
-| `preview.html` | Visual catalog showing color swatches, type scale, buttons, cards |
-| `preview-dark.html` | Same catalog with dark surfaces |
+The repository keeps the design documents in [`design-md/`](design-md/). To preview a design, open its page from the [Collection](#collection).
 
 ### How to Use
 
 
-1. Copy a site's `DESIGN.md` into your project root
-2. Tell your AI agent to use it.
+1. Open a design from the [Collection](#collection) and select **Download**. You can also open the file directly in the repository, for example [Linear's `DESIGN.md`](design-md/linear.app/DESIGN.md).
+2. Save the file as `DESIGN.md` in your project root and ask your AI agent to use it.
 
 
 ## Contributing
