@@ -22,6 +22,16 @@
 [![Discord](https://img.shields.io/discord/1361559153780195478.svg?label=&logo=discord&logoColor=ffffff&color=7389D8&labelColor=6A7EC2)](https://s.voltagent.dev/discord)
 [![Official MCP Servers](https://img.shields.io/badge/Official-MCP%20Servers-c2410c?style=classic&logo=github&logoColor=white&labelColor=24292f)](https://github.com/VoltAgent/official-mcp-servers)
 
+<p align="center">
+ <a href="https://www.star-history.com/voltagent/awesome-design-md">
+  <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=VoltAgent/awesome-design-md&type=rank&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=VoltAgent/awesome-design-md&type=rank" />
+   <img alt="Star History Rank" src="https://api.star-history.com/badge?repo=VoltAgent/awesome-design-md&type=rank" />
+  </picture>
+ </a>
+</p>
+
 </div>
 </div>
 
