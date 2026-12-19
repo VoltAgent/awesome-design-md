@@ -277,8 +277,7 @@ Each site includes:
 | File | Purpose |
 |------|---------|
 | `DESIGN.md` | The design system (what agents read) |
-| `preview.html` | Visual catalog showing color swatches, type scale, buttons, cards |
-| `preview-dark.html` | Same catalog with dark surfaces |
+| Hosted previews ([getdesign.md](https://getdesign.md)) | Interactive light and dark visual catalogs showing color swatches, type scale, buttons, cards, and direct `DESIGN.md` downloads |
 
 ### How to Use
 
