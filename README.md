@@ -1,6 +1,6 @@
 
-<a href="https://github.com/VoltAgent/voltagent">
-     <img width="1500"  alt="claude-skills" src="https://cdn.voltagent.dev/awesome-repo/logo.json.svg" />
+<a href="https://getdesign.md/design-md-pro">
+     <img width="1500" alt="DESIGN.md Pro" src="./assets/design-md-pro.svg" />
 </a>
 
 
