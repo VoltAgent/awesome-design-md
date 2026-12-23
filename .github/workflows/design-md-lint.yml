@@ -1,0 +1,40 @@
+name: DESIGN.md Lint
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'design-md/**'
+      - 'tools/design-md-lint/**'
+      - '.github/workflows/design-md-lint.yml'
+  pull_request:
+    paths:
+      - 'design-md/**'
+      - 'tools/design-md-lint/**'
+      - '.github/workflows/design-md-lint.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run linter unit tests
+        run: >-
+          node --test
+          tools/design-md-lint/test/frontmatter.test.mjs
+          tools/design-md-lint/test/lint.test.mjs
+          tools/design-md-lint/test/cli.test.mjs
+
+      - name: Lint DESIGN.md collection against baseline
+        run: node tools/design-md-lint/cli.mjs --baseline tools/design-md-lint/baseline.json

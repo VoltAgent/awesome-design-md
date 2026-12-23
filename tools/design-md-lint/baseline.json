@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "tool": "design-md-lint",
+  "note": "Known pre-existing findings on main. Fix them and regenerate with --update-baseline; new findings fail the linter.",
+  "findings": [
+    {
+      "id": "design-md/airbnb/DESIGN.md|section-missing|section:dos-donts",
+      "rule": "section-missing",
+      "severity": "warning",
+      "file": "design-md/airbnb/DESIGN.md",
+      "subject": "section:dos-donts"
+    },
+    {
+      "id": "design-md/elevenlabs/DESIGN.md|front-matter-parse-error|front-matter-parse",
+      "rule": "front-matter-parse-error",
+      "severity": "error",
+      "file": "design-md/elevenlabs/DESIGN.md",
+      "subject": "front-matter-parse"
+    },
+    {
+      "id": "design-md/kraken/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/kraken/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/lamborghini/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/lamborghini/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/lovable/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/lovable/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/mastercard/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/mastercard/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/raycast/DESIGN.md|front-matter-parse-error|front-matter-parse",
+      "rule": "front-matter-parse-error",
+      "severity": "error",
+      "file": "design-md/raycast/DESIGN.md",
+      "subject": "front-matter-parse"
+    },
+    {
+      "id": "design-md/runwayml/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/runwayml/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/sanity/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/sanity/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/spotify/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/spotify/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/starbucks/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/starbucks/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/supabase/DESIGN.md|front-matter-parse-error|front-matter-parse",
+      "rule": "front-matter-parse-error",
+      "severity": "error",
+      "file": "design-md/supabase/DESIGN.md",
+      "subject": "front-matter-parse"
+    },
+    {
+      "id": "design-md/tesla/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/tesla/DESIGN.md",
+      "subject": "front-matter"
+    },
+    {
+      "id": "design-md/theverge/DESIGN.md|front-matter-missing|front-matter",
+      "rule": "front-matter-missing",
+      "severity": "warning",
+      "file": "design-md/theverge/DESIGN.md",
+      "subject": "front-matter"
+    }
+  ]
+}
