@@ -1,0 +1,41 @@
+name: Collection Check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'README.md'
+      - 'design-md/**'
+      - 'tools/design-md-collection/**'
+      - '.github/workflows/collection-check.yml'
+  pull_request:
+    paths:
+      - 'README.md'
+      - 'design-md/**'
+      - 'tools/design-md-collection/**'
+      - '.github/workflows/collection-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collection:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run collection checker tests
+        run: >-
+          node --test
+          tools/design-md-collection/test/check.test.mjs
+          tools/design-md-collection/test/cli.test.mjs
+
+      - name: Check README Collection against design-md/
+        run: node tools/design-md-collection/cli.mjs --baseline tools/design-md-collection/baseline.json

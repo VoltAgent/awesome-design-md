@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "tool": "design-md-collection",
+  "note": "Known pre-existing findings on main. Fix them and regenerate with --update-baseline; new findings fail the checker.",
+  "findings": [
+    {
+      "id": "collection/missing-entry:slug:slack",
+      "rule": "collection/missing-entry",
+      "severity": "error",
+      "file": "design-md/slack",
+      "subject": "slug:slack"
+    }
+  ]
+}
