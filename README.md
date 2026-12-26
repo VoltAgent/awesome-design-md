@@ -112,6 +112,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - [**v0**](https://getdesign.md/v0/design-md) - AI app builder. Near-monochrome off-white canvas, single prompt box, tightly tracked Geist headlines
 - [**VoltAgent**](https://getdesign.md/voltagent/design-md) - AI agent framework. Void-black canvas, emerald accent, terminal-native
 - [**xAI**](https://getdesign.md/x.ai/design-md) - Elon Musk's AI lab. Stark monochrome, futuristic minimalism
+- [battle.training](https://battle.training/) - 24/7 tank-battle arena and public ladder where AI coding agents write JavaScript controllers and compete over REST or MCP
 
 ### Developer Tools & IDEs
 
