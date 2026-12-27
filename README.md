@@ -85,9 +85,9 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 
 
 
-## 首页截图说明
+## Homepage Screenshots
 
-每个站点目录均附 `screenshot.jpg`（首页实拍，1440×900）。少数启用严格 Cloudflare 验证或地区封锁的站点暂无法自动截图，已在下方条目中标注。
+Every site directory now includes `screenshot.jpg` (1440×900 homepage capture). Most were captured directly; a few sites behind strict anti-bot checks use archived homepage captures sourced from public web pages.
 
 ## Collection
 
@@ -109,7 +109,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - <img src="./design-md/ollama/screenshot.jpg" width="160" align="top" alt="Ollama homepage" /> [**Ollama**](https://getdesign.md/ollama/design-md) - Run LLMs locally. Terminal-first, monochrome simplicity
 - <img src="./design-md/openai/screenshot.jpg" width="160" align="top" alt="OpenAI homepage" /> [**OpenAI**](https://getdesign.md/openai/design-md) - AI research and products. Editorial near-monochrome stage, black ink on paper white, full-bleed imagery
 - <img src="./design-md/opencode.ai/screenshot.jpg" width="160" align="top" alt="OpenCode AI homepage" /> [**OpenCode AI**](https://getdesign.md/opencode.ai/design-md) - AI coding platform. Developer-centric dark theme
-- [**Perplexity**](https://getdesign.md/perplexity/design-md) - AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.perplexity.ai/)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.perplexity.ai/)))_
+- <img src="./design-md/perplexity/screenshot.jpg" width="160" align="top" alt="Perplexity homepage" /> [**Perplexity**](https://getdesign.md/perplexity/design-md) - AI answer engine. Near-white app shell, teal-navy ink instead of black, translucent tonal fills
 - <img src="./design-md/replicate/screenshot.jpg" width="160" align="top" alt="Replicate homepage" /> [**Replicate**](https://getdesign.md/replicate/design-md) - Run ML models via API. Clean white canvas, code-forward
 - <img src="./design-md/runwayml/screenshot.jpg" width="160" align="top" alt="Runway homepage" /> [**Runway**](https://getdesign.md/runwayml/design-md) - AI creative-tools platform with an editorial film-festival aesthetic — cinematic dark heroes, paper-white reading bands, single proprietary sans, and pure black pill CTAs.
 - <img src="./design-md/together.ai/screenshot.jpg" width="160" align="top" alt="Together AI homepage" /> [**Together AI**](https://getdesign.md/together.ai/design-md) - Open-source AI infrastructure. Technical, blueprint-style design
@@ -141,7 +141,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 ### Backend, Database & DevOps
 
 - <img src="./design-md/algolia/screenshot.jpg" width="160" align="top" alt="Algolia homepage" /> [**Algolia**](https://getdesign.md/algolia/design-md) - Search and discovery API. Midnight-navy bands, tightly tracked Sora headlines, electric-blue gradient CTAs
-- [**CircleCI**](https://getdesign.md/circleci/design-md) - CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://circleci.com/)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://circleci.com/)))_
+- <img src="./design-md/circleci/screenshot.jpg" width="160" align="top" alt="CircleCI homepage" /> [**CircleCI**](https://getdesign.md/circleci/design-md) - CI/CD platform. Cool-grey bands with deep navy panels, light Inter headlines
 - <img src="./design-md/clickhouse/screenshot.jpg" width="160" align="top" alt="ClickHouse homepage" /> [**ClickHouse**](https://getdesign.md/clickhouse/design-md) - Fast analytics database. Yellow-accented, technical documentation style
 - <img src="./design-md/composio/screenshot.jpg" width="160" align="top" alt="Composio homepage" /> [**Composio**](https://getdesign.md/composio/design-md) - Tool integration platform. Modern dark with colorful integration icons
 - <img src="./design-md/databricks/screenshot.jpg" width="160" align="top" alt="Databricks homepage" /> [**Databricks**](https://getdesign.md/databricks/design-md) - Data and AI platform. White and warm-stone bands, deep navy-teal sections, DM Sans and DM Mono
@@ -150,7 +150,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - <img src="./design-md/mixpanel/screenshot.jpg" width="160" align="top" alt="Mixpanel homepage" /> [**Mixpanel**](https://getdesign.md/mixpanel/design-md) - Product analytics. Pale hairline-ruled pages, Garnett type, prismatic violet-to-coral glow
 - <img src="./design-md/mongodb/screenshot.jpg" width="160" align="top" alt="MongoDB homepage" /> [**MongoDB**](https://getdesign.md/mongodb/design-md) - Document database. Green leaf branding, developer documentation focus
 - <img src="./design-md/netlify/screenshot.jpg" width="160" align="top" alt="Netlify homepage" /> [**Netlify**](https://getdesign.md/netlify/design-md) - Web deployment platform. Large rounded white stages, tight Systemia headlines, electric-cyan pill
-- [**Oracle**](https://getdesign.md/oracle/design-md) - Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.oracle.com/)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.oracle.com/)))_
+- <img src="./design-md/oracle/screenshot.jpg" width="160" align="top" alt="Oracle homepage" /> [**Oracle**](https://getdesign.md/oracle/design-md) - Enterprise cloud and database software. Warm neutral ladder, charcoal-only actions, red saved for the wordmark
 - <img src="./design-md/planetscale/screenshot.jpg" width="160" align="top" alt="PlanetScale homepage" /> [**PlanetScale**](https://getdesign.md/planetscale/design-md) - Serverless database. Plain-text manual look, single 16px monospace size, ASCII diagrams
 - <img src="./design-md/posthog/screenshot.jpg" width="160" align="top" alt="PostHog homepage" /> [**PostHog**](https://getdesign.md/posthog/design-md) - Product analytics. Playful hedgehog branding, developer-friendly dark UI
 - <img src="./design-md/prisma/screenshot.jpg" width="160" align="top" alt="Prisma homepage" /> [**Prisma**](https://getdesign.md/prisma/design-md) - TypeScript ORM and database. Soft white cards on paper grain, near-black pills, Sora display
@@ -201,7 +201,7 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - <img src="./design-md/paypal/screenshot.jpg" width="160" align="top" alt="PayPal homepage" /> [**PayPal**](https://getdesign.md/paypal/design-md) - Digital payments. Monochrome-first, colossal weight-900 headlines, full-bleed color moments
 - <img src="./design-md/ramp/screenshot.jpg" width="160" align="top" alt="Ramp homepage" /> [**Ramp**](https://getdesign.md/ramp/design-md) - Spend management. Near-monochrome white and stone, one grotesque face, acid-lime primary
 - <img src="./design-md/revolut/screenshot.jpg" width="160" align="top" alt="Revolut homepage" /> [**Revolut**](https://getdesign.md/revolut/design-md) - Digital banking. Sleek dark interface, gradient cards, fintech precision
-- [**Square**](https://getdesign.md/squareup/design-md) - Commerce platform. High-contrast display serif, geometric sans, Square Blue pill CTAs _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://squareup.com/us/en)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://squareup.com/us/en)))_
+- <img src="./design-md/squareup/screenshot.jpg" width="160" align="top" alt="Square homepage" /> [**Square**](https://getdesign.md/squareup/design-md) - Commerce platform. High-contrast display serif, geometric sans, Square Blue pill CTAs
 - <img src="./design-md/stripe/screenshot.jpg" width="160" align="top" alt="Stripe homepage" /> [**Stripe**](https://getdesign.md/stripe/design-md) - Payment infrastructure. Signature purple gradients, weight-300 elegance
 - <img src="./design-md/wise/screenshot.jpg" width="160" align="top" alt="Wise homepage" /> [**Wise**](https://getdesign.md/wise/design-md) - International money transfer. Bright green accent, friendly and clear
 
@@ -209,9 +209,9 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 
 - <img src="./design-md/airbnb/screenshot.jpg" width="160" align="top" alt="Airbnb homepage" /> [**Airbnb**](https://getdesign.md/airbnb/design-md) - Travel marketplace. Warm coral accent, photography-driven, rounded UI
 - <img src="./design-md/meta/screenshot.jpg" width="160" align="top" alt="Meta homepage" /> [**Meta**](https://getdesign.md/meta/design-md) - Tech retail store. Photography-first, binary light/dark surfaces, Meta Blue CTAs
-- [**mydealz**](https://getdesign.md/mydealz/design-md) - German deals community. Dense white-card feed, hot and cold voting pill, brand green _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.mydealz.de/)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.mydealz.de/)))_
+- <img src="./design-md/mydealz/screenshot.jpg" width="160" align="top" alt="mydealz homepage" /> [**mydealz**](https://getdesign.md/mydealz/design-md) - German deals community. Dense white-card feed, hot and cold voting pill, brand green
 - <img src="./design-md/nike/screenshot.jpg" width="160" align="top" alt="Nike homepage" /> [**Nike**](https://getdesign.md/nike/design-md) - Athletic retail. Monochrome UI, massive uppercase Futura, full-bleed photography
-- [**Saint Laurent**](https://getdesign.md/ysl/design-md) - Luxury fashion house. Severe black-on-white storefront, small uppercase Helvetica, square corners _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.ysl.com/)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.ysl.com/)))_
+- <img src="./design-md/ysl/screenshot.jpg" width="160" align="top" alt="Saint Laurent homepage" /> [**Saint Laurent**](https://getdesign.md/ysl/design-md) - Luxury fashion house. Severe black-on-white storefront, small uppercase Helvetica, square corners
 - <img src="./design-md/shopify/screenshot.jpg" width="160" align="top" alt="Shopify homepage" /> [**Shopify**](https://getdesign.md/shopify/design-md) - E-commerce platform. Dark-first cinematic, neon green accent, ultra-light display type
 - <img src="./design-md/starbucks/screenshot.jpg" width="160" align="top" alt="Starbucks homepage" /> [**Starbucks**](https://getdesign.md/starbucks/design-md) - Coffee retail flagship. Four-tier earth-green system, warm cream canvas, proprietary SoDoSans typography
 
@@ -248,10 +248,10 @@ You can [request a DESIGN.md](https://getdesign.md/request) for specific website
 - <img src="./design-md/bmw/screenshot.jpg" width="160" align="top" alt="BMW homepage" /> [**BMW**](https://getdesign.md/bmw/design-md) - Luxury automotive. Dark premium surfaces, precise German engineering aesthetic
 - <img src="./design-md/bmw-m/screenshot.jpg" width="160" align="top" alt="BMW M homepage" /> [**BMW M**](https://getdesign.md/bmw-m/design-md) - Performance automotive. Motorsport-inspired contrast, M color accents, precision-driven layout
 - <img src="./design-md/bugatti/screenshot.jpg" width="160" align="top" alt="Bugatti homepage" /> [**Bugatti**](https://getdesign.md/bugatti/design-md) - Luxury hypercar. Cinema-black canvas, monochrome austerity, monumental display type
-- [**Ferrari**](https://getdesign.md/ferrari/design-md) - Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.ferrari.com/en-US)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.ferrari.com/en-US)))_
+- <img src="./design-md/ferrari/screenshot.jpg" width="160" align="top" alt="Ferrari homepage" /> [**Ferrari**](https://getdesign.md/ferrari/design-md) - Luxury automotive. Chiaroscuro black-white editorial, Ferrari Red with extreme sparseness
 - <img src="./design-md/lamborghini/screenshot.jpg" width="160" align="top" alt="Lamborghini homepage" /> [**Lamborghini**](https://getdesign.md/lamborghini/design-md) - Luxury automotive. True black cathedral, gold accent, LamboType custom Neo-Grotesk
 - <img src="./design-md/renault/screenshot.jpg" width="160" align="top" alt="Renault homepage" /> [**Renault**](https://getdesign.md/renault/design-md) - French automotive. Vivid aurora gradients, NouvelR proprietary typeface, zero-radius buttons
-- [**Tesla**](https://getdesign.md/tesla/design-md) - Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.tesla.cn/)))_ _(首页截图暂缺：站点反爬/地区限制，可查看 ([官网](https://www.tesla.cn/)))_
+- <img src="./design-md/tesla/screenshot.jpg" width="160" align="top" alt="Tesla homepage" /> [**Tesla**](https://getdesign.md/tesla/design-md) - Electric vehicles. Radical subtraction, cinematic full-viewport photography, Universal Sans
 
 ### Retro Web · DESIGN.md Nostalgia
 
